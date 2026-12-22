@@ -1507,5 +1507,998 @@ function renderConversation(){
 
 /* PASTE PART 2 BEFORE THIS COMMENT */
 </script>
+  <!-- =====================================================
+     PART 2
+     Insert this section AFTER the comment:
+     /* PASTE PART 2 BEFORE THIS COMMENT */
+     in the script, before the closing </script> tag.
+====================================================== -->
+
+/* ===========================
+   GRAMMAR
+   =========================== */
+
+function grammarPatterns(level, topic){
+  if(level==="N5"){
+    return [
+      {
+        pattern:"〜てください",
+        bn:"কিছু করতে বিনয়ের সাথে অনুরোধ করতে ব্যবহৃত হয়।",
+        rule:"ক্রিয়ার て-রূপ + ください",
+        examples:[
+          ["駅で待ってください。","えきで まってください。","স্টেশনে অপেক্ষা করুন।"],
+          ["確認してきてください。","かくにんして きてください。","জেনে এসে নিশ্চিত করুন।"],
+          ["ここに書いてください。","ここに かいてください।","এখানে লিখুন।"]
+        ]
+      },
+      {
+        pattern:"〜たいです",
+        bn:"ব্যক্তির ইচ্ছা প্রকাশ করে: কিছু করতে চাই।",
+        rule:"ক্রিয়ার মাশি-রূপের ます বাদ দিয়ে たいです",
+        examples:[
+          ["日本語を勉強したいです。","にほんごを べんきょうしたいです。","আমি জাপানি ভাষা শিখতে চাই।"],
+          ["駅へ行きたいです。","えきへ いきたいです。","আমি স্টেশনে যেতে চাই।"],
+          ["お茶を飲みたいです。","おちゃを のみたいです。","আমি চা পান করতে চাই।"]
+        ]
+      },
+      {
+        pattern:"〜から",
+        bn:"কারণ বা ব্যাখ্যা প্রকাশ করে।",
+        rule:"বন্ধুসুলভ বাক্যে: কারণ + から + ফল",
+        examples:[
+          ["忙しいですから、後で連絡します。","いそがしいですから、あとでれんらくします。",
+           "ব্যস্ত থাকার কারণে পরে যোগাযোগ করব।"],
+          ["雨ですから、傘を使います。","あめですから、かさをつかいます。",
+           "বৃষ্টি হওয়ায় ছাতা ব্যবহার করি।"],
+          ["準備がありますから、行きます。","じゅんびがありますから、いきます。",
+           "প্রস্তুতি থাকার কারণে যাচ্ছি।"]
+        ]
+      }
+    ];
+  }
+
+  if(level==="N4"){
+    return [
+      {
+        pattern:"〜ために",
+        bn:"কাজের উদ্দেশ্য বা কারণ প্রকাশ করে।",
+        rule:"বিশেষ্য/না-বিশেষণ + のために অথবা ক্রিয়া-বেসিকরূপ + ために",
+        examples:[
+          ["安全確認のために、資料を見ます。","あんぜんかくにんのために、しりょうをみます。",
+           "নিরাপত্তা নিশ্চিত করার জন্য নথি দেখি।"],
+          ["利用者のために準備します。","りようしゃのためにじゅんびします。",
+           "সেবা গ্রহণকারীর জন্য প্রস্তুতি করি।"],
+          ["会議のために会場へ行きます。","かいぎのためにかいじょうへいきます。",
+           "সভার জন্য সভাকক্ষে যাই।"]
+        ]
+      },
+      {
+        pattern:"〜ておく",
+        bn:"পূর্ব প্রস্তুতি বা ভবিষ্যতের সুবিধার জন্য আগে কাজ করা বোঝায়।",
+        rule:"ক্রিয়ার て-রূপ + おく",
+        examples:[
+          ["材料を確認しておいてください。","ざいりょうをかくにんしておいてください。",
+           "আগে থেকেই উপকরণ যাচাই করে রাখুন।"],
+          ["工具を準備しておきます。","こうぐをじゅんびしておきます。",
+           "টুল আগে থেকে প্রস্তুত করে রাখব।"],
+          ["指示を書いておいてください。","しじをかいておいてください。",
+           "নির্দেশ আগে লিখে রাখুন।"]
+        ]
+      },
+      {
+        pattern:"〜そうです",
+        bn:"শারীরিক চেহারা দেখে বা শোনা তথ্যের ভিত্তিতে অনুমান/রিপোর্ট করা হয়।",
+        rule:"ই-ক্রিয়া + そうです অথবা শুনেছি—という意味の そうです",
+        examples:[
+          ["雨が降りそうです。","あめがふりそうです。",
+           "বর্ষণ হতে যাচ্ছে বলে মনে হচ্ছে।"],
+          ["この機械は使いにくそうです。","このきかいはつかいにくそうです。",
+           "এই যন্ত্রটা ব্যবহার করা কঠিন মনে হচ্ছে।"],
+          ["明日は休みそうです。","あしたはやすみそうです。",
+           "কাল ছুটি থাকতে পারে বলে শুনেছি।"]
+        ]
+      }
+    ];
+  }
+
+  return [
+    {
+      pattern:"〜によって",
+      bn:"কারণ, পদ্ধতি, দায়বদ্ধতা বা অবস্থাভেদে পার্থক্য প্রকাশ করে।",
+      rule:"বিশেষ্য + によって; প্রসঙ্গভেদে অর্থ পরিবর্তিত হয়",
+      examples:[
+        ["状況によって対応を変えます。","じょうきょうによってたいおうをかえます。",
+         "পরিস্থিতি অনুযায়ী প্রতিক্রিয়া পরিবর্তন করি।"],
+        ["報告方法によって内容が違います。","ほうこくほうほうによってないようがちがいます。",
+         "রিপোর্টের পদ্ধতি অনুযায়ী বিষয়বস্তু ভিন্ন হয়।"],
+        ["担当者によって確認します。","たんとうしゃによってかくにんします。",
+         "দায়িত্বপ্রাপ্ত ব্যক্তি অনুযায়ী যাচাই করি।"]
+      ]
+    },
+    {
+      pattern:"〜にもかかわらず",
+      bn:"প্রত্যাশিত বাধা থাকা সত্ত্বেও কাজ ঘটে তা বোঝায়।",
+      rule:"নাম বা সাধারণরূপ + にもかかわらず",
+      examples:[
+        ["雨にもかかわらず、作業を続けました。","あめにもかかわらず、さぎょうをつづけました。",
+         "বৃষ্টি থাকা সত্ত্বেও কাজ চালিয়ে গিয়েছি।"],
+        ["忙しいにもかかわらず、確認しました。","いそがしいにもかかわらず、かくにんしました。",
+         "ব্যস্ত থাকা সত্ত্বেও আমি যাচাই করেছি।"],
+        ["説明が難しいにもかかわらず、理解できました。","せつめいがむずかしいにもかかわらず、りかいできました。",
+         "ব্যাখ্যা কঠিন হওয়া সত্ত্বেও বুঝতে পেরেছি।"]
+      ]
+    },
+    {
+      pattern:"〜ことになっています",
+      bn:"নিয়ম, পরিকল্পনা বা প্রতিষ্ঠানের সিদ্ধান্ত প্রকাশ করে।",
+      rule:"ক্রিয়ার সাধারণরূপ + ことになっています",
+      examples:[
+        ["現場では帽子を使うことになっています。","げんばではぼうしをつかうことになっています。",
+         "কাজের স্থানে টুপি ব্যবহার করার নিয়ম আছে।"],
+        ["会議は午後三時から始まることになっています。",
+         "かいぎはごごさんじからはじまることになっています。",
+         "সভার শুরু বেলা ৩টায় করার সিদ্ধান্ত আছে।"],
+        ["報告は毎日提出することになっています。",
+         "ほうこくはまいにちていしゅつすることになっています。",
+         "প্রতিদিন রিপোর্ট জমা দেওয়ার নিয়ম আছে।"]
+      ]
+    }
+  ];
+}
+
+function renderGrammar(){
+  const patterns=grammarPatterns(state.level,getTopic());
+
+  let html=
+    `<h2 class="section-title">Grammar <small>文法 · ${escapeHTML(getTopic())}</small></h2>
+     <div class="grammar-list">`;
+
+  for(const grammar of patterns){
+    html+=`
+      <article class="grammar-card">
+        <h3>${escapeHTML(grammar.pattern)}</h3>
+        <p><strong>বাংলা ব্যাখ্যা:</strong> ${escapeHTML(grammar.bn)}</p>
+        <p><strong>Sentence rule:</strong> ${escapeHTML(grammar.rule)}</p>
+        ${grammar.examples.map(example=>`
+          <div class="example">
+            ${audioButton(example[0])}
+            <div>
+              <div class="japanese">${escapeHTML(example[0])}</div>
+              <div class="hiragana">${escapeHTML(example[1])}</div>
+            </div>
+            <div>${escapeHTML(example[2])}</div>
+          </div>
+        `).join("")}
+      </article>`;
+  }
+
+  return html+`</div>`;
+}
+
+/* ===========================
+   PRACTICE QUESTIONS
+   =========================== */
+
+function practiceQuestions(level, topic){
+  const vocabulary=createLessonVocabulary(level,topic);
+
+  const particleOptions=[
+    {question:"私は駅___バスに乗ります。",options:["を","で","へ","が"],answer:"へ",bn:"গন্তব্য নির্দেশ করতে へ ব্যবহৃত হয়।"},
+    {question:"安全___確認します。",options:["を","と","に","で"],answer:"を",bn:"確認する শব্দটিতে কাজের বস্তু নির্দেশ করতে を ব্যবহৃত হয়।"},
+    {question:"会議___資料を準備します。",options:["の","を","が","は"],answer:"の",bn:"会議 এবং 資料-এর সম্পর্ক নির্দেশ করতে の ব্যবহৃত হয়।"}
+  ];
+
+  const kanjiOptions=level==="N5"
+    ? [
+        {question:"「仕事」の読み方は？",options:["しごと","かいぎ","じかん","かぞく"],answer:"しごと",bn:"仕事 = しごと"},
+        {question:"「安全」はどう読む？",options:["じこ","あんぜん","しごと","そうじ"],answer:"あんぜん",bn:"安全 = あんぜん"}
+      ]
+    : level==="N4"
+    ? [
+        {question:"「介護」の読み方は？",options:["せいぞう","かいご","こうじょう","しごと"],answer:"かいご",bn:"介護 = কেয়ার বা যত্নসেবা"},
+        {question:"「確認」はどう読む？",options:["かくにん","じゅんび","れんらく","しじ"],answer:"かくにん",bn:"確認 = নিশ্চিত করা"}
+      ]
+    : [
+        {question:"「不具合」の読み方は？",options:["ふぐあい","さいがい","じょうきょう","げんいん"],answer:"ふぐあい",bn:"不具合 = ত্রুটি"},
+        {question:"「再発防止」は？",options:["さいはつぼうし","さいこうせい","ほうこく","ていあん"],answer:"さいはつぼうし",bn:"再発防止 = পুনরাবৃত্তি প্রতিরোধ"}
+      ];
+
+  const vocab=[vocabulary[0],vocabulary[1],vocabulary[2]];
+
+  return [
+    {
+      type:"mc",
+      question:`「${vocab[0][0]}」の意味は？`,
+      options:[vocab[0][2], "অনির্বাচিত বিষয়","অকার্যকর অংশ","মিলিত সময়"],
+      answer:vocab[0][2],
+      bn:`正解：${vocab[0][0]}（${vocab[0][1]}）は「${vocab[0][2]}」です。`
+    },
+    ...particleOptions.slice(0,3),
+    ...kanjiOptions,
+    {
+      type:"fill",
+      question:"確認して___ください。",
+      answer:"て",
+      bn:"確認する → 確認して + ください"
+    },
+    {
+      type:"mc",
+      question:`次のうち、${topic}に関係する表現は？`,
+      options:["ご確認お願いいたします","空は青い","今日は日曜日","猫が好きです"],
+      answer:"ご確認お願いいたします",
+      bn:"職場や一般的な会話で確認を丁寧にお願いする表現です。"
+    }
+  ];
+}
+
+function renderPractice(){
+  const questions=practiceQuestions(state.level,getTopic());
+  const storageKey=`practice:${state.level}:${state.lessonIndex}`;
+
+  let html=
+    `<h2 class="section-title">Practice <small>練習</small></h2>
+     <div class="practice-list">`;
+
+  questions.forEach((q,index)=>{
+    html+=`
+      <article class="practice-card" data-question="${index}">
+        <strong>${index+1}. ${escapeHTML(q.question)}</strong>
+        ${q.type==="fill"
+          ? `<div class="fill-row">
+               <input class="blank-input"
+                      type="text"
+                      data-answer="${escapeHTML(q.answer)}"
+                      aria-label="Answer">
+             </div>`
+          : q.options.map(option=>`
+              <button class="option"
+                      type="button"
+                      data-answer="${escapeHTML(q.answer)}"
+                      data-option="${escapeHTML(option)}">
+                ${escapeHTML(option)}
+              </button>`).join("")}
+        <div class="answer-feedback" hidden></div>
+      </article>`;
+  });
+
+  html+=`
+    </div>
+    <div class="playback-bar" style="margin-top:18px">
+      <button class="action-button primary" id="submitPractice" type="button">
+        Submit Answers
+      </button>
+      <button class="action-button" id="resetPractice" type="button">
+        Reset
+      </button>
+      <span class="count-badge" id="practiceScore">Score: 0/${questions.length}</span>
+    </div>`;
+
+  return html;
+}
+
+/* ===========================
+   LISTENING TEST
+   =========================== */
+
+function listeningSituation(level,topic){
+  if(level==="N5"){
+    return {
+      title:"駅で案内を聞く",
+      ja:"駅員：まもなく次の電車が到着します。乗り換えの方は青い案内板をご確認ください。",
+      hira:"えきいん：まもなくつぎのでんしゃがとうちゃくします。のりかえのかたはあおいあんないばんをごかくにんください。",
+      bn:"駅員：次の列車はまもなく到着します。乗り換え客は青い案内板で確認してください。",
+      transcript:
+`駅員：まもなく次の電車が到着します。
+乗り換えの方は青い案内板をご確認ください。
+乗客：ありがとうございます。`
+    };
+  }
+
+  if(level==="N4"){
+    return {
+      title:`職場での確認：${topic}`,
+      ja:"先輩：作業を始める前に、安全具を確認してください。作業場所に問題があれば、すぐに報告してください。",
+      hira:"せんぱい：さぎょうをはじめるまえに、あんぜんぐをかくにんしてください。さぎょうばしょにもんだいがあれば、すぐにほうこくしてください。",
+      bn:"先輩：作業を始める前に、安全器具を確認してください。作業場所に問題があれば、すぐに報告してください。",
+      transcript:
+`先輩：作業を始める前に、安全具を確認してください。
+作業場所に問題があれば、すぐに報告してください。
+スタッフ：はい、確認してから作業を始めます。`
+    };
+  }
+
+  return {
+    title:`詳しい報告：${topic}`,
+    ja:"主任：原因が特定できなかった場合は、作業を止めて状況を記録してください。再開する前に、担当者へ報告し、承認を得る必要があります。",
+    hira:"しゅにん：げんいんがとくていできなかったばあいは、さぎょうをとめてじょうきょうをきろくしてください。さいかいするまえに、たんとうしゃへほうこくし、しょうにんをえるひつようがあります。",
+    bn:"主任：原因が特定できなかった場合は、作業を止めて状況を記録してください。再開前に担当者へ報告し、承認を得る必要があります。",
+    transcript:
+`主任：原因が特定できなかった場合は、作業を止めて状況を記録してください。
+再開する前に、担当者へ報告し、承認を得る必要があります。
+担当者：承知しました。記録してすぐ確認します。`
+  };
+}
+
+function listeningQuestions(level){
+  if(level==="N5"){
+    return [
+      {q:"次の電車はいつ到着しますか。",options:["今到着した","まもなく到着する","明日到着する","到着しない"],answer:"まもなく到着する",bn:"「まもなく」は「すぐに・あと少し」の意味です。"},
+      {q:"乗り換えの人は何を確認しますか。",options:["赤い看板","青い案内板","切符の裏","時間割"],answer:"青い案内板",bn:"会話に「青い案内板」とあります。"},
+      {q:"話している人はどこにいますか。",options:["駅","病院","銀行","学校"],answer:"駅",bn:"駅員の案内と電車の到着について話しています。"}
+    ];
+  }
+
+  if(level==="N4"){
+    return [
+      {q:"作業を始める前に何をしますか。",options:["資料を捨てる","安全具を確認する","休憩する","帰る"],answer:"安全具を確認する",bn:"先輩は安全具を確認するように指示しています。"},
+      {q:"作業場所に問題があったらどうしますか。",options:["黙って続ける","すぐ報告する","帰る","材料を買う"],answer:"すぐ報告する",bn:"問題があれば、すぐに報告してください。"},
+      {q:"スタッフは次に何をしますか。",options:["確認して作業を始める","会議に行く","休む","出勤する"],answer:"確認して作業を始める",bn:"スタッフは確認してから作業を始めると答えています。"}
+    ];
+  }
+
+  return [
+    {q:"原因が特定できない場合、最初に何をしますか。",options:["作業を続ける","作業を止める","担当者を交代する","記録を消す"],answer:"作業を止める",bn:"原因不明の場合は作業を止めるよう指示されています。"},
+    {q:"再開する前に必要なことは何ですか。",options:["報告し承認を得る","休憩する","写真を撮る","会社を出る"],answer:"報告し承認を得る",bn:"再開前に担当者へ報告し、承認を得る必要があります。"},
+    {q:"担当者は状況をどうしますか。",options:["記録してすぐ確認する","すぐ削除する","翌日に確認する","無視する"],answer:"記録してすぐ確認する",bn:"担当者は記録してすぐ確認すると返答しています。"}
+  ];
+}
+
+function renderListening(){
+  const situation=listeningSituation(state.level,getTopic());
+  const questions=listeningQuestions(state.level);
+  let html=
+    `<h2 class="section-title">Listening Test <small>聴解問題 · 3 questions</small></h2>
+     <div class="listening-box">
+       <div class="situation">
+         <h3>${escapeHTML(situation.title)}</h3>
+         <p>状況を聞いて、質問に答えてください。</p>
+         <div class="playback-bar">
+           <button class="playback-button primary" type="button"
+                   data-listening-play="normal">▶ Play</button>
+           <button class="playback-button" type="button"
+                   data-listening-play="slow">🐢 Slow</button>
+           <button class="playback-button" type="button"
+                   data-listening-stop>■ Stop</button>
+           <button class="playback-button" type="button"
+                   data-listening-replay>↻ Replay</button>
+         </div>
+         <button class="transcript-button" type="button"
+                 id="showTranscript">Show Transcript</button>
+         <div class="transcript" id="listeningTranscript">
+           <strong>日本語:</strong>
+           ${escapeHTML(situation.transcript)}
+           <br><br>
+           <strong>বাংলা:</strong>
+           ${escapeHTML(situation.bn)}
+         </div>
+       </div>
+       <div class="listening-card">
+         ${questions.map((item,index)=>`
+           <article class="listening-question" data-index="${index}">
+             <strong>Q${index+1}. ${escapeHTML(item.q)}</strong>
+             ${item.options.map(option=>`
+               <button class="option"
+                       type="button"
+                       data-answer="${escapeHTML(item.answer)}"
+                       data-option="${escapeHTML(option)}">
+                 ${escapeHTML(option)}
+               </button>`).join("")}
+             <div class="answer-feedback" hidden></div>
+           </article>
+         `).join("")}
+         <div class="playback-bar" style="margin-top:14px">
+           <button class="action-button primary"
+                   type="button"
+                   id="submitListening">Submit Answer</button>
+           <span class="count-badge" id="listeningScore">Score: 0/3</span>
+         </div>
+       </div>
+     </div>`;
+
+  setTimeout(()=>{
+    window._currentListeningText=situation.ja;
+  },0);
+
+  return html;
+}
+
+/* ===========================
+   KANJI SECTION
+   =========================== */
+
+const LEVEL_KANJI={
+  N5:[
+    ["日","ひ・び","ন দিন","sun, day","日曜日","にちようび","রবিবার","今日はいい天気です。","きょうはいいてんきです。","আজ আবহাওয়া ভালো।"],
+    ["月","げつ・がつ","月月月月月月月月月月মাস","month, moon","月曜日","げつようび","সোমবার","今月は忙しいです。","こんげつはいそがしいです。","এই মাসে ব্যস্ত।"],
+    ["人","じん・にん","মানুষ","person","日本人","にほんじん","জাপানি মানুষ","この人は先生です。","このひとはせんせいです。","এই মানুষটি শিক্ষক।"],
+    ["年","ねん","বছর","year","今年","ことし","এই বছর","今年日本へ行きます。","ことしにほんへいきます。","এ বছর জাপানে যাব।"],
+    ["時","じ","সময়","time","時間","じかん","সময়","今何時ですか。","いまなんじですか。","এখন কয়টা?"],
+    ["分","ふん・ぷん","মিনিট","minute, part","十分","じゅうぷん","দশ মিনিট","十分待ってください。","じゅうぷんまってください。","দশ মিনিট অপেক্ষা করুন।"],
+    ["行","こう・ぎょう","যাওয়া","go","旅行","りょこう","ভ্রমণ","駅へ行きます。","えきへいきます。","স্টেশনে যাচ্ছি।"],
+    ["来","らい","আসা","come","来週","らいしゅう","আগামী সপ্তাহ","彼は明日来ます。","かれはあしたきます。","সে কাল আসবে।"],
+    ["食","しょく","খাওয়া","eat, food","食事","しょくじ","খাওয়ার/খাবার","朝ご飯を食べます。","あさごはんをたべます。","সকালের খাবার খাই।"],
+    ["見","けん","দেখা","see","見物","けんぶつ","দর্শন","この町を見ます。","このまちをみます।","এই শহরটি দেখি।"],
+    ["聞","ぶん・もん","শোনা","hear, listen","新聞","しんぶん","সংবাদপত্র","先生の話を聞きます。","せんせいのはなしをききます।","শিক্ষকের কথা শুনি।"],
+    ["読","どく","পড়া","read","読書","どくしょ","পাঠ","本を読みます。","ほんをよみます।","বই পড়ি।"],
+    ["書","しょ","লেখা","write","辞書","じしょ","অভিধান","名前を書いてください。","なまえを書いてください।","নাম লিখুন।"],
+    ["話","わ","কথা","talk","電話","でんわ","টেলিফোন","電話で話します。","でんわではなします।","ফোনে কথা বলি。"],
+    ["会","かい","দেখা/meeting","meet","会議","かいぎ","সভা","会議があります。","かいぎがあります。","একটি সভা আছে।"],
+    ["入","にゅう","প্রবেশ","enter","入口","いりぐち","প্রবেশপথ","入口はこちらです。","いりぐちはこちらです。","প্রবেশপথ এই দিকে।"],
+    ["出","しゅつ","বাইরে যাওয়া","exit","出口","でぐち","বাহিরপথ","出口は右です。","でぐちはみぎです。","বাহিরপথ ডানে।"],
+    ["電","でん","বিদ্যুৎ","electricity","電車","でんしゃ","ট্রেন","電車で行きます。","でんしゃでいきます。","ট্রেনে যাই।"],
+    ["車","しゃ","যান","vehicle","自転車","じてんしゃ","সাইকেল","車に乗ります。","くるまにのります।","গাড়িতে ওঠি।"],
+    ["駅","えき","স্টেশন","station","駅前","えきまえ","স্টেশনের সামনে","駅で会います。","えきであいます।","স্টেশনে দেখা করব।"]
+  ],
+  N4:[
+    ["安全","あんぜん","নিরাপত্তা","safe","安全確認","あんぜんかくにん","নিরাপত্তা যাচাই","安全確認をします。","あんぜんかくにんをします。","নিরাপত্তা যাচাই করি।"],
+    ["確認","かくにん","নিশ্চিত করা","confirm","確認事項","かくにんじこう","যাচাই করার বিষয়","資料を確認します。","しりょうをかくにんします。","নথি যাচাই করি।"],
+    ["準備","じゅんび","প্রস্তুতি","prepare","準備中","じゅんびちゅう","প্রস্তুতি চলছে","準備をしています。","じゅんびをしています。","প্রস্তুতি করছি।"],
+    ["建","けん","নির্মাণ","build","建物","たてもの","বিল্ডিং","建物を作ります。","たてものをつくります।","বিল্ডিং তৈরি করি。"],
+    ["工","こう","কর্মশালা","work","工事","こうじ","নির্মাণ কাজ","工事が始まります。","こうじがはじまります।","নির্মাণ কাজ শুরু হবে।"],
+    ["場","じょう","স্থান","place","現場","げんば","কাজের স্থান","現場へ行きます。","げんばへいきます。","কাজের স্থানে যাই।"],
+    ["材","ざい","উপাদান","material","材料","ざいりょう","উপকরণ","材料を確認します。","ざいりょうをかくにんします。","উপকরণ যাচাই করি।"],
+    ["料","りょう","উপকরণ/খরচ","fee, material","料金","りょうきん","ফি","料金を確認します。","りょうきんをかくにんします।","ফি যাচাই করি।"],
+    ["介","かい","যোগাযোগ","mediate","介護","かいご","যত্নসেবা","介護の仕事です。","かいごのしごとです।","এটি যত্নসেবার কাজ।"],
+    ["護","ご","রক্ষা করা","protect","保護","ほご","সুরক্ষা","利用者を保護します。","りようしゃをほごします。","সেবা গ্রহণকারীকে রক্ষা করি।"],
+    ["清","せい","পরিষ্কার","clean","清掃","せいそう","পরিস্কারকরণ","清掃をします。","せいそうをします।","পরিস্কার কাজ করি。"],
+    ["掃","そう","ঝাড়ু দেওয়া","sweep","掃除","そうじ","পরিস্কার","床を掃除します。","ゆかをそうじします।","মেঝে পরিষ্কার করি。"],
+    ["造","ぞう","তৈরি","make","製造","せいぞう","উৎপাদন","製品を製造します。","せいひんをせいぞうします。","পণ্য উৎপাদন করি。"],
+    ["品","ひん","পণ্য","goods","製品","せいひん","তৈরি পণ্য","製品を確認します。","せいひんをかくにんします。","তৈরি পণ্য যাচাই করি。"],
+    ["報","ほう","রিপোর্ট","report","報告","ほうこく","অব্যাহত রিপোর্ট","問題を報告します。","もんだいをほうこくします。","সমস্যা রিপোর্ট করি।"],
+    ["指","し","আঙুল/নির্দেশ","indicate","指示","しじ","নির্দেশ","指示を確認します。","しじをかくにんします।","নির্দেশ যাচাই করি。"],
+    ["早","そう","তাড়াতাড়ি","fast","早番","はやばん","প্রথম শিফট","私は早番です。","わたしははやばんです।","আমি প্রথম শিফটে।"],
+    ["夜","や","রাত","night","夜勤","やきん","রাতের ডিউটি","夜勤があります。","やきんがあります।","রাতের ডিউটি আছে।"],
+    ["休","きゅう","বিশ্রাম","rest","休憩","きゅうけい","বিশ্রাম","休憩します。","きゅうけいします।","বিশ্রাম নিচ্ছি।"],
+    ["険","けん","ঝুঁকি","danger","危険","きけん","বিপদ","危険な場所です。","きけんなばしょです。","এটি ঝুঁকিপূর্ণ স্থান।"]
+  ],
+  N3:[
+    ["意","い","মন/মত","mind","意見","いけん","মতামত","自分の意見を言います。","じぶんのいけんをいいます。","নিজের মতামত বলি।"],
+    ["見","けん","দেখা","see","意見","いけん","মতামত","意見を聞きます。","いけんをききます。","মতামত শুনি।"],
+    ["理","り","কারণ","reason","理由","りゆう","কারণ","理由を説明します。","りゆうをせつめいします।","কারণ ব্যাখ্যা করি।"],
+    ["提","てい","প্রস্তাব","present","提案","ていあん","প্রস্তাব","提案があります。","ていあんがあります।","একটি প্রস্তাব আছে।"],
+    ["案","あん","পরিকল্পনা","plan","案内","あんない","পথনির্দেশ","案内します。","あんないします।","পথনির্দেশ করি।"],
+    ["報","ほう","জানানো","report","報告","ほうこく","রিপোর্ট","報告書を作ります。","ほうこくしょをつくります।","রিপোর্ট তৈরি করি।"],
+    ["告","こく","ঘোষণা","announcement","広告","こうこく","বিজ্ঞাপন","広告を確認します。","こうこくをかくにんします।","বিজ্ঞাপন যাচাই করি।"],
+    ["原","げん","মূল","origin","原因","げんいん","কারণ","原因を調べます。","げんいんをしらべます।","কারণ অনুসন্ধান করি।"],
+    ["因","いん","কারণ","cause","原因","げんいん","কারণ","原因が分かりません。","げんいんがわかりません。","কারণ বোঝা যাচ্ছে না।"],
+    ["防","ぼう","প্রতিরোধ","prevent","防止","ぼうし","প্রতিরোধ","事故を防止します。","じこをぼうしします।","দুর্ঘটনা প্রতিরোধ করি।"],
+    ["止","し","থামা","stop","停止","ていし","বন্ধ করা","機械を停止します。","きかいをていしします。","যন্ত্র বন্ধ করি।"],
+    ["管","かん","পরিচালনা","control","管理","かんり","ব্যবস্থাপনা","工程を管理します。","こうていをかんりします。","উৎপাদন ধাপ পরিচালনা করি।"],
+    ["理","り","ব্যবস্থাপনা","manage","処理","しょり","প্রক্রিয়াকরণ","問題を処理します。","もんだいをしょりします。","সমস্যা প্রক্রিয়া করি।"],
+    ["承","しょう","স্বীকার","accept","承認","しょうにん","অনুমোদন","承認を待ちます。","しょうにんをまちます।","অনুমোদনের অপেক্ষা করি।"],
+    ["認","にん","স্বীকৃতি","recognize","確認","かくにん","যাচাই","内容を確認します。","ないようをかくにんします。","বিষয়বস্তু যাচাই করি।"],
+    ["担","たん","দায়িত্ব","bear","担当","たんとう","দায়িত্ব","私が担当します。","わたしがたんとうします。","আমি দায়িত্ব নেব।"],
+    ["当","とう","উপস্থিত","hit","担当者","たんとうしゃ","দায়িত্বপ্রাপ্ত ব্যক্তি","担当者へ連絡します。","たんとうしゃへれんらくします。","দায়িত্বপ্রাপ্ত ব্যক্তির সাথে যোগাযোগ করি।"],
+    ["連","れん","সংযুক্ত","take along","連絡","れんらく","যোগাযোগ","管理者へ連絡します。","かんりしゃへれんらくします।","ম্যানেজারের সাথে যোগাযোগ করি。"],
+    ["絡","らく","যোগাযোগ","entwine","連絡先","れんらくさき","যোগাযোগের ঠিকানা","連絡先を書いてください。","れんらくさきをかいてください。","যোগাযোগের ঠিকানা লিখুন।"],
+    ["解","かい","ব্যাখ্যা","solve","説明","せつめい","ব্যাখ্যা","状況を説明します。","じょうきょうをせつめいします।","পরিস্থিতি ব্যাখ্যা করি।"]
+  ]
+};
+
+function renderKanjiLevel(){
+  let list=LEVEL_KANJI[state.level];
+
+  let html=
+    `<h2 class="section-title">Kanji <small>漢字 · ${escapeHTML(state.level)} study cards</small></h2>
+     <div class="playback-bar">
+       <button class="action-button primary" type="button" id="startKanjiReview">
+         漢字 Review
+       </button>
+       <button class="action-button" type="button" id="startKanjiTest">
+         漢字 Test
+       </button>
+       <span class="count-badge">${list.length} Kanji cards</span>
+     </div>
+     <div class="kanji-grid">`;
+
+  for(const card of list){
+    html+=`
+      <article class="kanji-card">
+        ${audioButton(card[9] || card[0])}
+        <div class="kanji-character">${escapeHTML(card[0])}</div>
+        <div class="kanji-meaning">${escapeHTML(card[2])}</div>
+        <div class="kanji-detail">
+          <div><strong>Onyomi:</strong> ${escapeHTML(card[1])}</div>
+          <div><strong>Mnemonic:</strong> ${escapeHTML(card[3])}</div>
+          <div><strong>Vocabulary:</strong> ${escapeHTML(card[4])}</div>
+          <div><strong>Reading:</strong> ${escapeHTML(card[5])}</div>
+          <div><strong>Meaning:</strong> ${escapeHTML(card[6])}</div>
+          <div><strong>Example:</strong> ${escapeHTML(card[7])}</div>
+          <div class="hiragana">${escapeHTML(card[8])}</div>
+          <div>${escapeHTML(card[9])}</div>
+        </div>
+      </article>`;
+  }
+
+  html+=`</div>`;
+  return html;
+}
+
+/* ===========================
+   SECTION AND PAGE RENDERING
+   =========================== */
+
+function renderAll(){
+  const index=getLessonIndex();
+  state.groupIndex=Math.floor(index/5);
+
+  setupGroups();
+  setupLessonList();
+
+  document.querySelectorAll(".level-button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.level===state.level);
+  });
+
+  document.getElementById("lessonTitle").textContent =
+    `${LEVEL_NAMES[state.level]} · Lesson ${padLesson(index+1)}`;
+
+  document.getElementById("lessonSubtitle").textContent =
+    getTopic();
+
+  document.querySelectorAll(".section-tab").forEach(button=>{
+    button.classList.toggle("active",button.dataset.section===state.section);
+  });
+
+  const saved=Number(localStorage.getItem(
+    `lessonProgress:${state.level}:${index}`
+  ) || 0);
+
+  const ring=document.getElementById("progressRing");
+  ring.style.setProperty("--progress",`${saved}%`);
+  ring.textContent=`${saved}%`;
+
+  const panel=document.getElementById("lessonPanel");
+
+  if(state.section==="vocab"){
+    panel.innerHTML=renderVocabulary();
+  }else if(state.section==="expressions"){
+    panel.innerHTML=renderExpressions();
+  }else if(state.section==="conversation"){
+    panel.innerHTML=renderConversation();
+  }else if(state.section==="grammar"){
+    panel.innerHTML=renderGrammar();
+  }else if(state.section==="practice"){
+    panel.innerHTML=renderPractice();
+  }else if(state.section==="listening"){
+    panel.innerHTML=renderListening();
+  }else{
+    panel.innerHTML=renderKanjiLevel();
+  }
+
+  const previous=document.getElementById("previousLesson");
+  const next=document.getElementById("nextLesson");
+
+  previous.disabled=index===0;
+  next.disabled=index===24;
+
+  previous.onclick=()=>{
+    if(index>0){
+      state.lessonIndex=index-1;
+      state.groupIndex=Math.floor(state.lessonIndex/5);
+      state.section="vocab";
+      state.listeningSubmitted=false;
+      saveState();
+      renderAll();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+  };
+
+  next.onclick=()=>{
+    if(index<24){
+      state.lessonIndex=index+1;
+      state.groupIndex=Math.floor(state.lessonIndex/5);
+      state.section="vocab";
+      state.listeningSubmitted=false;
+      saveState();
+      renderAll();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+  };
+
+  bindSectionInteractions();
+  bindBookmarkInteractions();
+  bindConversationInteractions();
+  bindPracticeInteractions();
+  bindListeningInteractions();
+  bindKanjiInteractions();
+}
+
+/* ===========================
+   INTERACTION BINDINGS
+   =========================== */
+
+function bindSectionInteractions(){
+  document.querySelectorAll(".section-tab").forEach(button=>{
+    button.onclick=()=>{
+      state.section=button.dataset.section;
+      state.listeningSubmitted=false;
+      renderAll();
+    };
+  });
+}
+
+function bindBookmarkInteractions(){
+  document.querySelectorAll(".bookmark-target").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const key=button.dataset.key;
+      const row=button.closest(".vocab-row");
+      const currently=localStorage.getItem(key)==="1";
+
+      if(currently){
+        localStorage.removeItem(key);
+        row.classList.remove("bookmarked");
+        showToast("ブックマークを解除しました");
+      }else{
+        localStorage.setItem(key,"1");
+        row.classList.add("bookmarked");
+        showToast("ブックマークしました");
+      }
+    });
+  });
+}
+
+function bindConversationInteractions(){
+  const full=document.getElementById("playConversation");
+  const slow=document.getElementById("slowConversation");
+  const stop=document.getElementById("stopConversation");
+
+  if(full){
+    full.onclick=()=>{
+      const panel=document.querySelector(".conversation-list");
+      const lines=[...panel.querySelectorAll(".japanese")].map(el=>el.textContent);
+      playDialogue(lines.map(ja=>({ja})),1);
+    };
+  }
+
+  if(slow){
+    slow.onclick=()=>{
+      const panel=document.querySelector(".conversation-list");
+      const lines=[...panel.querySelectorAll(".japanese")].map(el=>el.textContent);
+      playDialogue(lines.map(ja=>({ja})),0.68);
+    };
+  }
+
+  if(stop){
+    stop.onclick=stopSpeech;
+  }
+}
+
+function markLessonProgress(percent){
+  const key=`lessonProgress:${state.level}:${state.lessonIndex}`;
+  localStorage.setItem(key,String(percent));
+
+  const ring=document.getElementById("progressRing");
+  ring.style.setProperty("--progress",`${percent}%`);
+  ring.textContent=`${percent}%`;
+}
+
+function bindPracticeInteractions(){
+  document.querySelectorAll(".practice-card").forEach(card=>{
+    card.querySelectorAll(".option").forEach(option=>{
+      option.onclick=()=>{
+        card.querySelectorAll(".option").forEach(item=>{
+          item.classList.remove("correct","wrong");
+        });
+        option.classList.add(
+          option.dataset.option===option.dataset.answer?"correct":"wrong"
+        );
+      };
+    });
+  });
+
+  const submit=document.getElementById("submitPractice");
+  if(!submit) return;
+
+  submit.onclick=()=>{
+    const cards=[...document.querySelectorAll(".practice-card")];
+    let score=0;
+
+    cards.forEach((card,index)=>{
+      const fill=card.querySelector(".blank-input");
+      const selected=card.querySelector(".option.correct");
+      const feedback=card.querySelector(".answer-feedback");
+      const question=practiceQuestions(state.level,getTopic())[index];
+
+      let correct=false;
+      let studentAnswer="";
+
+      if(fill){
+        studentAnswer=fill.value.trim();
+        correct=studentAnswer===fill.dataset.answer;
+      }else if(selected){
+        studentAnswer=selected.dataset.option;
+        correct=selected.dataset.option===selected.dataset.answer;
+      }
+
+      feedback.hidden=false;
+      feedback.className=`answer-feedback ${correct?"correct":"wrong"}`;
+      feedback.textContent=correct
+        ? `正解！ ${question.bn || "正しい答えです。"}`
+        : `不正解。正しい答え：${question.answer || ""}。${question.bn || ""}`;
+
+      if(correct){
+        score++;
+      }else{
+        card.querySelectorAll(".option").forEach(option=>{
+          if(option.dataset.option===
+             (fill?fill.dataset.answer:question.answer)){
+            option.classList.add("correct");
+          }
+        });
+      }
+    });
+
+    const scoreElement=document.getElementById("practiceScore");
+    scoreElement.textContent=`Score: ${score}/${cards.length}`;
+
+    markLessonProgress(Math.max(
+      Number(localStorage.getItem(
+        `lessonProgress:${state.level}:${state.lessonIndex}`
+      ) || 0),
+      Math.round(score/cards.length*100)
+    ));
+
+    showToast(`練習スコア：${score}/${cards.length}`);
+  };
+
+  const reset=document.getElementById("resetPractice");
+  if(reset){
+    reset.onclick=()=>{
+      document.querySelectorAll(".practice-card .option")
+        .forEach(option=>option.classList.remove("correct","wrong"));
+      document.querySelectorAll(".blank-input")
+        .forEach(input=>input.value="");
+      document.querySelectorAll(".answer-feedback")
+        .forEach(feedback=>{
+          feedback.hidden=true;
+          feedback.textContent="";
+        });
+      document.getElementById("practiceScore").textContent=
+        `Score: 0/${document.querySelectorAll(".practice-card").length}`;
+    };
+  }
+}
+
+function bindListeningInteractions(){
+  const playButtons=[
+    ...document.querySelectorAll("[data-listening-play]")
+  ];
+
+  playButtons.forEach(button=>{
+    button.onclick=()=>{
+      const speed=button.dataset.listeningPlay==="slow"?0.68:1;
+      speakJapanese(window._currentListeningText,speed);
+    };
+  });
+
+  const stop=document.querySelector("[data-listening-stop]");
+  if(stop) stop.onclick=stopSpeech;
+
+  const replay=document.querySelector("[data-listening-replay]");
+  if(replay){
+    replay.onclick=()=>{
+      speakJapanese(window._currentListeningText,1);
+    };
+  }
+
+  const transcript=document.getElementById("showTranscript");
+  if(transcript){
+    transcript.onclick=()=>{
+      const box=document.getElementById("listeningTranscript");
+      box.classList.toggle("show");
+      transcript.textContent=box.classList.contains("show")
+        ? "Hide Transcript"
+        : "Show Transcript";
+    };
+  }
+
+  document.querySelectorAll(".listening-question").forEach(question=>{
+    question.querySelectorAll(".option").forEach(option=>{
+      option.onclick=()=>{
+        question.querySelectorAll(".option")
+          .forEach(item=>item.classList.remove("correct","wrong"));
+        option.classList.add(
+          option.dataset.option===option.dataset.answer?"correct":"wrong"
+        );
+      };
+    });
+  });
+
+  const submit=document.getElementById("submitListening");
+  if(!submit) return;
+
+  submit.onclick=()=>{
+    const questions=[...document.querySelectorAll(".listening-question")];
+    const sourceQuestions=listeningQuestions(state.level);
+    let score=0;
+
+    questions.forEach((question,index)=>{
+      const selected=question.querySelector(".option.correct");
+      const source=sourceQuestions[index];
+      const feedback=question.querySelector(".answer-feedback");
+
+      feedback.hidden=false;
+
+      if(selected){
+        score++;
+        feedback.className="answer-feedback correct";
+        feedback.textContent=`正解！ ${source.bn}`;
+      }else{
+        feedback.className="answer-feedback wrong";
+        feedback.textContent=
+          `不正解。正しい答え：${source.answer}。${source.bn}`;
+        question.querySelectorAll(".option").forEach(option=>{
+          if(option.dataset.option===source.answer){
+            option.classList.add("correct");
+          }
+        });
+      }
+    });
+
+    document.getElementById("listeningScore").textContent=
+      `Score: ${score}/3`;
+
+    markLessonProgress(Math.max(
+      Number(localStorage.getItem(
+        `lessonProgress:${state.level}:${state.lessonIndex}`
+      ) || 0),
+      Math.round(score/3*100)
+    ));
+
+    const transcriptBox=document.getElementById("listeningTranscript");
+    transcriptBox.classList.add("show");
+    showToast(`聴解スコア：${score}/3`);
+  };
+}
+
+function bindKanjiInteractions(){
+  const review=document.getElementById("startKanjiReview");
+  const test=document.getElementById("startKanjiTest");
+
+  if(review){
+    review.onclick=()=>{
+      const first=LEVEL_KANJI[state.level][0];
+      showToast(
+        `${first[0]} — ${first[2]} — ${first[5]}`
+      );
+      speakJapanese(first[7]);
+    };
+  }
+
+  if(test){
+    test.onclick=()=>{
+      const list=LEVEL_KANJI[state.level];
+      const card=list[Math.floor(Math.random()*list.length)];
+      const answer=prompt(
+        `「${card[0]}」の読み方をひらがなで入力してください`
+      );
+
+      if(answer===null) return;
+
+      if(answer.trim()===card[5]){
+        showToast(`正解！ ${card[0]}（${card[5]}）`);
+        speakJapanese(card[7]);
+      }else{
+        showToast(`正解：${card[5]}（${card[2]}）`);
+      }
+    };
+  }
+}
+
+/* ===========================
+   GLOBAL SEARCH
+   =========================== */
+
+function normalizeSearch(value){
+  return value.trim().toLowerCase();
+}
+
+function searchAll(query){
+  if(!query){
+    renderAll();
+    return;
+  }
+
+  const normalized=normalizeSearch(query);
+  const panel=document.getElementById("lessonPanel");
+  const lessonMatches=[];
+
+  CURRICULUM[state.level].forEach((topic,index)=>{
+    if(normalizeSearch(topic).includes(normalized)){
+      lessonMatches.push(index);
+    }
+  });
+
+  const vocabularyMatches=[];
+  CURRICULUM[state.level].forEach((topic,index)=>{
+    createLessonVocabulary(state.level,topic).forEach(item=>{
+      if(normalizeSearch(item.join(" ")).includes(normalized)){
+        vocabularyMatches.push({topic,index,item});
+      }
+    });
+  });
+
+  if(!lessonMatches.length && !vocabularyMatches.length){
+    panel.innerHTML=
+      `<div class="no-result">
+        <h2>検索結果がありません</h2>
+        <p>日本語、ひらがな、英語、またはবাংলাで検索してください。</p>
+      </div>`;
+    return;
+  }
+
+  let html=
+    `<h2 class="section-title">Search Results
+     <small>検索結果 · ${escapeHTML(query)}</small></h2>
+     <div class="expression-list">`;
+
+  lessonMatches.slice(0,10).forEach(index=>{
+    html+=`
+      <button class="expression-card search-result"
+              type="button"
+              data-index="${index}"
+              style="width:100%;text-align:left">
+        <div class="japanese">Lesson ${padLesson(index+1)}</div>
+        <div>${escapeHTML(CURRICULUM[state.level][index])}</div>
+      </button>`;
+  });
+
+  vocabularyMatches.slice(0,20).forEach(match=>{
+    html+=`
+      <button class="expression-card search-result"
+              type="button"
+              data-index="${match.index}"
+              style="width:100%;text-align:left">
+        ${audioButton(match.item[0])}
+        <div class="japanese">${escapeHTML(match.item[0])}</div>
+        <div class="hiragana">${escapeHTML(match.item[1])}</div>
+        <div>${escapeHTML(match.item[2])}</div>
+      </button>`;
+  });
+
+  html+=`</div>`;
+  panel.innerHTML=html;
+
+  document.querySelectorAll(".search-result").forEach(button=>{
+    button.onclick=()=>{
+      state.lessonIndex=Number(button.dataset.index);
+      state.groupIndex=Math.floor(state.lessonIndex/5);
+      state.section="vocab";
+      saveState();
+      renderAll();
+    };
+  });
+}
+
+/* ===========================
+   GLOBAL EVENTS
+   =========================== */
+
+document.querySelectorAll(".level-button").forEach(button=>{
+  button.onclick=()=>{
+    state.level=button.dataset.level;
+    state.lessonIndex=0;
+    state.groupIndex=0;
+    state.section="vocab";
+    state.listeningSubmitted=false;
+    saveState();
+    renderAll();
+  };
+});
+
+document.getElementById("themeButton").onclick=()=>{
+  document.body.classList.toggle("dark");
+  localStorage.theme=document.body.classList.contains("dark")?"dark":"light";
+};
+
+document.getElementById("globalSearch").addEventListener("input",event=>{
+  searchAll(event.target.value);
+});
+
+/* PASTE THE FOLLOWING FINAL BLOCK HERE */
+
+loadState();
+renderAll();
+</script>
 </body>
 </html>
