@@ -1,236 +1,373 @@
-<!DOCTYPE html>
-
-<html lang="bn">
-
+```html
+<!doctype html>
+<html lang="en">
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width,initial-scale=1">
-
-<title>Japanese Learning বাংলা</title>
-
-<style>
-
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#18243a}
-
-header{background:#1769aa;color:white;padding:24px 16px;text-align:center}
-
-main{max-width:650px;margin:auto;padding:16px}
-
-section{background:white;padding:18px;margin:15px 0;border-radius:14px;box-shadow:0 2px 8px #ddd}
-
-button,select{padding:12px;margin:5px 3px;border:0;border-radius:9px;font-size:16px}
-
-button{background:#1769aa;color:white}
-
-select{width:100%;background:#e8f0fa}
-
-.jp{font-size:22px;font-weight:bold}
-
-small{color:#526078}
-
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Learn practical beginner Japanese with 750 vocabulary items, Bengali meanings, and Japanese pronunciation.">
+  <title>ことば日和 — Japanese N5 Vocabulary</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page:#f5f7fb; --surface:#fff; --soft:#f8f9fc; --text:#21283a;
+      --muted:#788096; --line:#e9ebf2; --accent:#6258d9; --accent-soft:#f0efff;
+      --mint:#e5f7f0; --mint-text:#177d62; --shadow:0 16px 48px rgba(30,39,72,.07);
+      --jp:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+      --bn:"Noto Sans Bengali","Nirmala UI",sans-serif;
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-width:320px;background:radial-gradient(ellipse at 91% 3%,rgba(233,231,255,.75),transparent 25rem),var(--page);color:var(--text);transition:background .2s,color .2s}
+    button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+    .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .topbar{height:76px;padding:0 max(20px,calc((100% - 1220px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:white;background:linear-gradient(145deg,#8279ee,#5b52cf);font:600 23px var(--jp)}
+    .brand strong{display:block;font-size:15px}.brand small{display:block;margin-top:2px;color:var(--muted);font-size:11px}
+    .top-actions{display:flex;align-items:center;gap:17px}.level-pill{padding:8px 12px;border-radius:30px;background:var(--accent-soft);color:var(--accent);font-size:9px;font-weight:700;letter-spacing:1px}
+    .icon-button{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:18px}
+    .page-shell{max-width:1220px;margin:auto;padding:48px 28px 34px}
+    .intro{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:35px}
+    .eyebrow{margin:0 0 10px;color:var(--accent);font-size:9px;font-weight:700;letter-spacing:1.55px}
+    h1,h2,p{margin-top:0}.intro h1{margin:0;font-size:clamp(29px,4vw,40px);line-height:1.18;letter-spacing:-1.6px}
+    .intro h1 span{color:var(--accent)}.intro-text{max-width:560px;margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.7}
+    .progress-card{display:flex;align-items:center;gap:13px;padding:15px 20px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 6px 20px rgba(30,39,72,.04)}
+    .progress-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:var(--mint);color:var(--mint-text);font:600 22px var(--jp)}
+    .progress-card strong{display:block;font-size:20px}.progress-card div span{color:var(--muted);font-size:11px}
+    .study-panel{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+    .study-toolbar{min-height:94px;padding:21px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .toolbar-title .eyebrow{margin-bottom:5px;font-size:8px}.toolbar-title h2{margin:0;font-size:19px}
+    .search-box{height:42px;width:min(390px,46%);display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft)}
+    .search-icon{color:var(--muted);font-size:24px}.search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:12px}.search-box input::placeholder{color:#a0a5b4}
+    .search-box kbd{display:grid;place-items:center;min-width:19px;height:20px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--muted);font-size:11px}
+    .group-tabs{display:flex;gap:8px;overflow-x:auto;padding:0 26px 18px}
+    .group-tab{flex:0 0 auto;padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);font-size:11px;font-weight:600}
+    .group-tab.active{border-color:var(--accent);background:var(--accent);color:white}
+    .lesson-layout{display:grid;grid-template-columns:230px minmax(0,1fr);border-top:1px solid var(--line)}
+    .lesson-sidebar{padding:23px 15px;background:var(--soft);border-right:1px solid var(--line)}
+    .sidebar-heading{display:flex;justify-content:space-between;padding:0 9px 12px;color:var(--muted);font-size:9px;letter-spacing:1.2px;font-weight:700}
+    .count-badge{padding:3px 7px;border-radius:20px;background:#eeeff5;color:var(--muted);font-size:10px}
+    .lesson-list{display:grid;gap:4px}
+    .lesson-button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 9px;border:0;border-radius:9px;background:transparent;text-align:left;color:var(--muted)}
+    .lesson-button:hover{background:var(--surface);color:var(--text)}.lesson-button.active{background:var(--accent-soft);color:var(--accent)}
+    .lesson-number{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:rgba(126,128,150,.09);font-size:10px;font-weight:700}
+    .lesson-button.active .lesson-number{background:var(--accent);color:white}
+    .lesson-button span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:600}
+    .audio-note{display:flex;gap:9px;margin:27px 2px 0;padding:12px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+    .audio-note-icon{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent)}
+    .audio-note strong{display:block;margin:1px 0 5px;font-size:10px}.audio-note p{margin:0;color:var(--muted);font-size:9px;line-height:1.55}
+    .lesson-content{min-width:0;padding:25px 27px 30px}
+    .lesson-heading{min-height:61px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}
+    .lesson-heading .eyebrow{margin-bottom:6px;font-size:8px}.lesson-heading h2{margin:0;font-size:21px;letter-spacing:-.55px}
+    .lesson-subtitle{margin:6px 0 0;color:var(--muted);font-size:11px}
+    .word-count{flex:0 0 auto;padding:7px 10px;border-radius:20px;background:var(--mint);color:var(--mint-text);font-size:10px;font-weight:700}
+    .vocab-header,.vocab-row{display:grid;grid-template-columns:108px minmax(130px,1.2fr) minmax(120px,1fr) minmax(130px,1.1fr);gap:12px;align-items:center}
+    .vocab-header{padding:0 13px 10px;color:#a0a5b4;font-size:8px;letter-spacing:.9px;font-weight:700}
+    .vocabulary-list{display:grid;gap:7px}
+    .vocab-row{min-height:61px;padding:9px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);transition:border-color .15s,transform .15s}
+    .vocab-row:hover{border-color:#d3d0f7;transform:translateY(-1px)}
+    .audio-cell{display:flex;align-items:center;gap:8px}
+    .audio-button{display:grid;place-items:center;flex:0 0 34px;height:34px;padding:0;border:1px solid #e6e3ff;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+    .audio-button:hover{background:var(--accent);color:white}.audio-button:disabled{opacity:.48;cursor:not-allowed}.audio-button svg{width:15px;height:15px;fill:currentColor}
+    .audio-kind{color:#999db0;font-size:8px;white-space:nowrap}
+    .word-jp{overflow-wrap:anywhere;font:500 18px/1.5 var(--jp)}.word-kana{overflow-wrap:anywhere;color:var(--muted);font:400 12px/1.6 var(--jp)}
+    .word-bn{overflow-wrap:anywhere;font:500 14px/1.65 var(--bn)}
+    .search-summary{margin:-10px 0 16px;color:var(--muted);font-size:11px}.search-lesson{grid-column:2/-1;color:var(--muted);font-size:9px}
+    .empty-state{padding:55px 20px;text-align:center}.empty-state>span{display:block;color:#b7b2f3;font-size:38px}
+    .empty-state strong{display:block;font-size:14px}.empty-state p{margin:6px 0 0;color:var(--muted);font-size:11px}
+    .speech-message{min-height:17px;margin-top:10px;color:#b24848;font-size:11px}
+    .disclaimer{margin:17px 3px 0;color:var(--muted);font-size:10px;line-height:1.6}
+    footer{display:flex;justify-content:space-between;max-width:1220px;margin:auto;padding:17px 28px 25px;color:var(--muted);font-size:10px}
+    footer span:first-child{font:500 12px var(--jp);color:var(--text)}
+    body.dark{color-scheme:dark;--page:#151722;--surface:#1d2030;--soft:#191c2a;--text:#edf0f8;--muted:#a0a6bc;--line:#303449;--accent:#a49cff;--accent-soft:#302e50;--mint:#203d3a;--mint-text:#75d4b8;--shadow:0 16px 48px rgba(0,0,0,.18);background:radial-gradient(ellipse at 91% 3%,rgba(58,53,105,.33),transparent 25rem),var(--page)}
+    body.dark .count-badge{background:#2a2d40}body.dark .audio-button{border-color:#454166}body.dark .word-bn{color:#f1f0fa}
+    @media(max-width:900px){.page-shell{padding-top:35px}.lesson-layout{grid-template-columns:190px minmax(0,1fr)}.lesson-content{padding-right:18px;padding-left:18px}.vocab-header,.vocab-row{grid-template-columns:90px minmax(100px,1.1fr) minmax(90px,.9fr) minmax(110px,1fr);gap:8px}.audio-kind{display:none}}
+    @media(max-width:680px){
+      .topbar{height:65px;padding:0 17px}.brand-mark{width:36px;height:36px}.brand small{font-size:10px}.level-pill{display:none}
+      .page-shell{padding:31px 14px 28px}.intro{align-items:flex-start;margin-bottom:24px}.intro h1{font-size:30px}.intro-text{font-size:12px}.progress-card{display:none}
+      .study-panel{border-radius:15px}.study-toolbar{align-items:flex-start;flex-direction:column;padding:19px 16px 13px;gap:14px}.search-box{width:100%}
+      .group-tabs{padding:0 16px 14px;gap:6px}.group-tab{padding:8px 10px;font-size:10px}
+      .lesson-layout{display:block}.lesson-sidebar{padding:11px 12px 12px;border:0;border-bottom:1px solid var(--line)}
+      .sidebar-heading,.audio-note{display:none}.lesson-list{display:flex;overflow-x:auto;gap:6px;padding-bottom:2px}
+      .lesson-button{flex:0 0 auto;width:auto;gap:7px;padding:7px 9px;background:var(--surface);border:1px solid var(--line)}
+      .lesson-number{flex-basis:24px;height:24px}.lesson-button span:last-child{max-width:108px;font-size:10px}
+      .lesson-content{padding:21px 12px 20px}.lesson-heading{margin:0 2px 18px}.lesson-heading h2{font-size:18px}
+      .vocab-header{display:none}.vocabulary-list{gap:8px}
+      .vocab-row{grid-template-columns:39px minmax(0,1fr);gap:1px 10px;min-height:75px;padding:10px 11px}
+      .audio-cell{grid-row:1/span 2;align-self:center}.audio-button{flex-basis:35px;height:35px}
+      .word-jp{font-size:17px}.word-kana{font-size:11px}.word-bn{grid-column:2;padding-top:2px;font-size:13px}
+      footer{padding:14px 17px 21px;gap:12px;font-size:9px}footer span:last-child{text-align:right}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
 </head>
-
 <body>
-
-<header>
-
-<h1>日本語を学ぼう 🇯🇵</h1>
-
-<p>বাংলায় সহজে জাপানি শিখুন</p>
-
-</header>
-
-<main>
-
-<section>
-
-<h2>আপনার লেভেল বেছে নিন</h2>
-
-<select id="level" onchange="showLevel()">
-
-<option value="N5">Beginner — N5</option>
-
-<option value="N4">Elementary — N4</option>
-
-<option value="N3">Intermediate — N3</option>
-
-<option value="N2">Upper Intermediate — N2</option>
-
-<option value="N1">Advanced — N1</option>
-
-</select>
-
-<h3 id="heading">N5 — Part 1</h3>
-
-<p id="notice"></p>
-
-</section>
-
-<div id="lesson">
-
-<section>
-
-<h2>📖 শব্দার্থ — ことば</h2>
-
-<div class="jp">おはようございます</div>
-
-<p>সুপ্রভাত</p>
-
-<button onclick="speak('おはようございます')">▶ শুনুন</button>
-
-<hr>
-
-<div class="jp">ありがとうございます</div>
-
-<p>ধন্যবাদ</p>
-
-<button onclick="speak('ありがとうございます')">▶ শুনুন</button>
-
-<hr>
-
-<div class="jp">仕事（しごと）</div>
-
-<p>কাজ / চাকরি</p>
-
-<button onclick="speak('しごと')">▶ শুনুন</button>
-
-</section>
-
-<section>
-
-<h2>🗣️ Kaiwa — 会話</h2>
-
-<p>👨 A: おはようございます。</p>
-
-<p>👩 B: おはようございます。</p>
-
-<p>👨 A: お元気ですか。</p>
-
-<p>👩 B: はい、元気です。</p>
-
-<button onclick="conversation()">▶ কথোপকথন শুনুন</button>
-
-<small>ভয়েস ফোনের উপলব্ধ জাপানি কণ্ঠের ওপর নির্ভর করে।</small>
-
-</section>
-
-<section>
-
-<h2>🎧 Choukai — 聴解</h2>
-
-<button onclick="speak('わたしはバングラデシュからきました')">▶ অডিও শুনুন</button>
-
-<p>প্রশ্ন: বক্তা কোন দেশ থেকে এসেছেন?</p>
-
-<button onclick="answer(false)">জাপান</button>
-
-<button onclick="answer(true)">বাংলাদেশ</button>
-
-<p id="result"></p>
-
-</section>
-
-</div>
-
-<section>
-
-<h2>🛠️ SSW Skill Test</h2>
-
-<p>নির্মাণ, কেয়ারগিভিং ও অন্যান্য সেক্টরের শব্দার্থ এবং অনুশীলন পরবর্তী সংস্করণে যুক্ত হবে।</p>
-
-</section>
-
-</main>
-
-<script>
-
-function speak(t){
-
- speechSynthesis.cancel();
-
- let u=new SpeechSynthesisUtterance(t);
-
- u.lang="ja-JP";u.rate=.85;
-
- speechSynthesis.speak(u);
-
-}
-
-function conversation(){
-
- speechSynthesis.cancel();
-
- let lines=[
-
- "おはようございます",
-
- "おはようございます",
-
- "お元気ですか",
-
- "はい、元気です"
-
- ];
-
- lines.forEach(t=>{
-
- let u=new SpeechSynthesisUtterance(t);
-
- u.lang="ja-JP";u.rate=.85;
-
- speechSynthesis.speak(u);
-
- });
-
-}
-
-function answer(ok){
-
- document.getElementById("result").textContent=
-
- ok?"✅ সঠিক উত্তর!":"❌ আবার চেষ্টা করুন।";
-
-}
-
-function showLevel(){
-
- let v=document.getElementById("level").value;
-
- document.getElementById("heading").textContent=v+" — Part 1";
-
- document.getElementById("lesson").style.display=v==="N5"?"block":"none";
-
- document.getElementById("notice").textContent=
-
- v==="N5"?"":"এই লেভেলের পাঠ শিগগিরই যোগ করা হবে।";
-
-}
-
-</script>
-
-
-<section id="n5-lessons">
-
-  <h2>JLPT N5 — ২৫টি লেসন</h2>
-
-  <ul>
-
-    <li><a href="n5-lessons-1-5.html">লেসন ১–৫</a></li>
-
-    <li><a href="n5-lessons-6-10.html">লেসন ৬–১০</a></li>
-
-    <li><a href="n5-lessons-11-15.html">লেসন ১১–১৫</a></li>
-
-    <li><a href="n5-lessons-16-20.html">লেসন ১৬–২০</a></li>
-
-    <li><a href="n5-lessons-21-25.html">লেসন ২১–২৫</a></li>
-
-  </ul>
-
-</section>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ことば日和 home">
+      <span class="brand-mark" aria-hidden="true">言</span>
+      <span><strong>ことば日和</strong><small>Japanese, one word at a time</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="level-pill">BEGINNER · N5 STUDY</span>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark mode" title="Toggle light and dark mode"><span id="theme-icon" aria-hidden="true">☾</span></button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">YOUR JAPANESE STUDY COMPANION</p>
+        <h1 id="page-title">Build your everyday <span>Japanese.</span></h1>
+        <p class="intro-text">Useful words and natural expressions for daily life in Japan, with clear Bengali meanings and spoken pronunciation.</p>
+      </div>
+      <div class="progress-card" aria-label="Vocabulary collection size"><span class="progress-icon" aria-hidden="true">あ</span><div><strong>750</strong><span>useful words &amp; phrases</span></div></div>
+    </section>
+
+    <section class="study-panel" aria-label="Vocabulary lessons">
+      <div class="study-toolbar">
+        <div class="toolbar-title"><p class="eyebrow">FIND YOUR NEXT WORD</p><h2>Study library</h2></div>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="sr">Search Japanese, hiragana, or Bengali</span>
+          <input id="search-input" type="search" placeholder="Search Japanese, hiragana, or Bengali" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+      </div>
+      <nav class="group-tabs" id="group-tabs" aria-label="Lesson groups"></nav>
+      <div class="lesson-layout">
+        <aside class="lesson-sidebar">
+          <div class="sidebar-heading"><span>LESSONS</span><span id="lesson-count" class="count-badge">5</span></div>
+          <nav id="lesson-list" class="lesson-list" aria-label="Choose a lesson"></nav>
+          <div class="audio-note"><span class="audio-note-icon" aria-hidden="true">◖</span><div><strong>About pronunciation</strong><p>Audio is synthesized by your device using Japanese (ja-JP) speech. It is not a native-speaker recording.</p></div></div>
+        </aside>
+        <section class="lesson-content" aria-live="polite">
+          <div class="lesson-heading">
+            <div><p id="lesson-kicker" class="eyebrow">LESSON 01 · GROUP 01</p><h2 id="lesson-title"></h2><p id="lesson-subtitle" class="lesson-subtitle"></p></div>
+            <span id="word-count" class="word-count"></span>
+          </div>
+          <div id="search-summary" class="search-summary" hidden></div>
+          <div class="vocab-header" aria-hidden="true"><span>PRONUNCIATION</span><span>JAPANESE</span><span>READING</span><span>BENGALI MEANING</span></div>
+          <div id="vocabulary-list" class="vocabulary-list"></div>
+          <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><strong>No matching vocabulary</strong><p>Try searching with Japanese, hiragana, or Bengali text.</p></div>
+          <div id="speech-message" class="speech-message" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+    <p class="disclaimer">These five-lesson study groups are custom learning sets, not an official JLPT syllabus. Translation and speech output are learning aids; speech quality depends on your browser and device.</p>
+  </main>
+  <footer><span>ことば日和</span><span>Made for curious learners · 日本語 × বাংলা</span></footer>
+
+  <script>
+    window.vocabulary = [
+      {title:"Greetings & polite phrases",items:[
+        ["おはようございます","おはようございます","সুপ্রভাত (বিনীত)"],["おはよう","おはよう","সুপ্রভাত (অনানুষ্ঠানিক)"],["こんにちは","こんにちは","শুভ দিন / নমস্কার"],["こんばんは","こんばんは","শুভ সন্ধ্যা"],["おやすみなさい","おやすみなさい","শুভ রাত্রি (বিনীত)"],["おやすみ","おやすみ","শুভ রাত্রি (অনানুষ্ঠানিক)"],["さようなら","さようなら","বিদায়"],["じゃあ、また","じゃあ、また","তাহলে আবার দেখা হবে"],["また明日","またあした","আগামীকাল আবার দেখা হবে"],["はじめまして","はじめまして","আপনার সঙ্গে প্রথম পরিচয়ে আনন্দিত"],["よろしくお願いします","よろしくおねがいします","আপনার সহযোগিতা কামনা করছি"],["ありがとうございます","ありがとうございます","আপনাকে অনেক ধন্যবাদ"],["ありがとう","ありがとう","ধন্যবাদ"],["どういたしまして","どういたしまして","স্বাগতম / কিছু মনে করবেন না"],["すみません","すみません","মাফ করবেন / দুঃখিত"],["ごめんなさい","ごめんなさい","আমি দুঃখিত"],["ごめん","ごめん","সরি (অনানুষ্ঠানিক)"],["お願いします","おねがいします","দয়া করে / অনুগ্রহ করে"],["どうぞ","どうぞ","নিন / এগিয়ে যান"],["どうも","どうも","ধন্যবাদ / হ্যালো (প্রসঙ্গভেদে)"],["はい","はい","হ্যাঁ"],["いいえ","いいえ","না"],["わかりました","わかりました","বুঝেছি"],["わかりません","わかりません","বুঝতে পারছি না"],["大丈夫です","だいじょうぶです","ঠিক আছে / কোনো সমস্যা নেই"],["ちょっと待ってください","ちょっとまってください","একটু অপেক্ষা করুন"],["気をつけて","きをつけて","সাবধানে থাকবেন"],["いってきます","いってきます","আমি যাচ্ছি, পরে ফিরব"],["いってらっしゃい","いってらっしゃい","যান, ভালোভাবে ফিরে আসবেন"],["ただいま","ただいま","আমি ফিরে এসেছি"]
+      ]},
+      {title:"Introductions & conversation",items:[
+        ["私","わたし","আমি"],["あなた","あなた","আপনি / তুমি"],["名前","なまえ","নাম"],["国","くに","দেশ"],["日本","にほん","জাপান"],["日本語","にほんご","জাপানি ভাষা"],["ベンガル語","ベンガルご","বাংলা ভাষা"],["学生","がくせい","শিক্ষার্থী"],["先生","せんせい","শিক্ষক"],["会社員","かいしゃいん","কোম্পানির কর্মচারী"],["友達","ともだち","বন্ধু"],["人","ひと","মানুষ"],["方","かた","ব্যক্তি (সম্মানসূচক)"],["どなた","どなた","কে (বিনীত)"],["誰","だれ","কে"],["何","なに","কী"],["どこ","どこ","কোথায়"],["いつ","いつ","কখন"],["どう","どう","কেমন / কীভাবে"],["どうして","どうして","কেন"],["こちら","こちら","এদিকে / এই ব্যক্তি (বিনীত)"],["こちらこそ","こちらこそ","আমারও তাই / বরং আমিই"],["お元気ですか","おげんきですか","আপনি কেমন আছেন?"],["元気です","げんきです","আমি ভালো আছি"],["そうです","そうです","হ্যাঁ, তাই"],["そうですか","そうですか","তাই নাকি?"],["そうですね","そうですね","হ্যাঁ, ঠিক বলেছেন"],["本当ですか","ほんとうですか","সত্যি নাকি?"],["もう一度","もういちど","আরেকবার"],["ゆっくり","ゆっくり","ধীরে / আস্তে"]
+      ]},
+      {title:"People & family",items:[
+        ["家族","かぞく","পরিবার"],["父","ちち","আমার বাবা"],["お父さん","おとうさん","বাবা (অন্যের / সম্বোধন)"],["母","はは","আমার মা"],["お母さん","おかあさん","মা (অন্যের / সম্বোধন)"],["両親","りょうしん","মা-বাবা"],["兄","あに","আমার বড় ভাই"],["お兄さん","おにいさん","বড় ভাই (অন্যের / সম্বোধন)"],["姉","あね","আমার বড় বোন"],["お姉さん","おねえさん","বড় বোন (অন্যের / সম্বোধন)"],["弟","おとうと","ছোট ভাই"],["妹","いもうと","ছোট বোন"],["兄弟","きょうだい","ভাইবোন"],["姉妹","しまい","বোনেরা"],["夫","おっと","স্বামী (আমার)"],["ご主人","ごしゅじん","স্বামী (অন্যের, সম্মানসূচক)"],["妻","つま","স্ত্রী (আমার)"],["奥さん","おくさん","স্ত্রী (অন্যের, সম্মানসূচক)"],["子ども","こども","শিশু / সন্তান"],["息子","むすこ","ছেলে / পুত্র"],["娘","むすめ","মেয়ে / কন্যা"],["おじいさん","おじいさん","দাদু / নানা"],["おばあさん","おばあさん","দাদি / নানি"],["おじさん","おじさん","চাচা / কাকা / মধ্যবয়স্ক পুরুষ"],["おばさん","おばさん","চাচি / খালা / মধ্যবয়স্ক নারী"],["赤ちゃん","あかちゃん","শিশু"],["男の人","おとこのひと","পুরুষ"],["女の人","おんなのひと","নারী"],["男の子","おとこのこ","ছেলে শিশু"],["女の子","おんなのこ","মেয়ে শিশু"]
+      ]},
+      {title:"Numbers & counting",items:[
+        ["零","れい","শূন্য"],["一","いち","এক"],["二","に","দুই"],["三","さん","তিন"],["四","よん","চার"],["五","ご","পাঁচ"],["六","ろく","ছয়"],["七","なな","সাত"],["八","はち","আট"],["九","きゅう","নয়"],["十","じゅう","দশ"],["百","ひゃく","একশ"],["千","せん","এক হাজার"],["万","まん","দশ হাজার"],["一つ","ひとつ","একটি (সাধারণ গণনা)"],["二つ","ふたつ","দুটি (সাধারণ গণনা)"],["三つ","みっつ","তিনটি (সাধারণ গণনা)"],["四つ","よっつ","চারটি (সাধারণ গণনা)"],["五つ","いつつ","পাঁচটি (সাধারণ গণনা)"],["六つ","むっつ","ছয়টি (সাধারণ গণনা)"],["七つ","ななつ","সাতটি (সাধারণ গণনা)"],["八つ","やっつ","আটটি (সাধারণ গণনা)"],["九つ","ここのつ","নয়টি (সাধারণ গণনা)"],["一人","ひとり","একজন"],["二人","ふたり","দুজন"],["三人","さんにん","তিনজন"],["一枚","いちまい","একটি (পাতলা/সমতল বস্তু)"],["一本","いっぽん","একটি (লম্বা/নলাকার বস্তু)"],["一冊","いっさつ","একটি বই"],["いくら","いくら","কত দাম"]
+      ]},
+      {title:"Time, dates & calendar",items:[
+        ["時間","じかん","সময় / ঘণ্টা"],["今","いま","এখন"],["今日","きょう","আজ"],["昨日","きのう","গতকাল"],["明日","あした","আগামীকাল"],["一昨日","おととい","গত পরশু"],["明後日","あさって","আগামী পরশু"],["朝","あさ","সকাল"],["昼","ひる","দুপুর"],["夕方","ゆうがた","বিকেল / সন্ধ্যার আগে"],["夜","よる","রাত"],["午前","ごぜん","পূর্বাহ্ণ / সকাল"],["午後","ごご","অপরাহ্ণ / বিকেল"],["時","じ","টা (সময় গণনা)"],["分","ふん","মিনিট"],["半","はん","অর্ধেক / সাড়ে"],["月曜日","げつようび","সোমবার"],["火曜日","かようび","মঙ্গলবার"],["水曜日","すいようび","বুধবার"],["木曜日","もくようび","বৃহস্পতিবার"],["金曜日","きんようび","শুক্রবার"],["土曜日","どようび","শনিবার"],["日曜日","にちようび","রবিবার"],["週","しゅう","সপ্তাহ"],["今週","こんしゅう","এই সপ্তাহ"],["来週","らいしゅう","আগামী সপ্তাহ"],["先週","せんしゅう","গত সপ্তাহ"],["月","つき","মাস / চাঁদ"],["年","とし","বছর"],["誕生日","たんじょうび","জন্মদিন"]
+      ]},
+      {title:"Everyday action verbs",items:[
+        ["行く","いく","যাওয়া"],["来る","くる","আসা"],["帰る","かえる","ফিরে যাওয়া"],["食べる","たべる","খাওয়া"],["飲む","のむ","পান করা"],["見る","みる","দেখা"],["聞く","きく","শোনা / জিজ্ঞাসা করা"],["読む","よむ","পড়া"],["書く","かく","লেখা"],["話す","はなす","কথা বলা"],["言う","いう","বলা"],["する","する","করা"],["勉強する","べんきょうする","পড়াশোনা করা"],["働く","はたらく","কাজ করা"],["休む","やすむ","বিশ্রাম নেওয়া / ছুটি নেওয়া"],["寝る","ねる","ঘুমানো"],["起きる","おきる","ঘুম থেকে ওঠা"],["買う","かう","কেনা"],["売る","うる","বিক্রি করা"],["作る","つくる","তৈরি করা / রান্না করা"],["使う","つかう","ব্যবহার করা"],["待つ","まつ","অপেক্ষা করা"],["会う","あう","দেখা করা / সাক্ষাৎ করা"],["遊ぶ","あそぶ","খেলা / সময় কাটানো"],["歩く","あるく","হাঁটা"],["走る","はしる","দৌড়ানো"],["開ける","あける","খোলা"],["閉める","しめる","বন্ধ করা"],["入る","はいる","ভেতরে ঢোকা"],["出る","でる","বের হওয়া"]
+      ]},
+      {title:"Transport & getting around",items:[
+        ["電車","でんしゃ","ট্রেন"],["地下鉄","ちかてつ","পাতালরেল"],["新幹線","しんかんせん","শিনকানসেন দ্রুতগামী ট্রেন"],["バス","バス","বাস"],["タクシー","タクシー","ট্যাক্সি"],["自転車","じてんしゃ","সাইকেল"],["車","くるま","গাড়ি"],["飛行機","ひこうき","বিমান"],["船","ふね","জাহাজ / নৌকা"],["駅","えき","স্টেশন"],["バス停","バスてい","বাস স্টপ"],["空港","くうこう","বিমানবন্দর"],["道","みち","রাস্তা / পথ"],["切符","きっぷ","টিকিট"],["定期券","ていきけん","যাতায়াতের মাসিক পাস"],["改札","かいさつ","টিকিট গেট"],["乗り場","のりば","ওঠার স্থান / প্ল্যাটফর্ম"],["乗る","のる","যানে ওঠা"],["降りる","おりる","যান থেকে নামা"],["乗り換える","のりかえる","যান বদল করা"],["運転する","うんてんする","গাড়ি চালানো"],["歩道","ほどう","ফুটপাত"],["交差点","こうさてん","মোড় / চৌরাস্তা"],["信号","しんごう","ট্রাফিক সিগন্যাল"],["右","みぎ","ডান"],["左","ひだり","বাম"],["まっすぐ","まっすぐ","সোজা"],["近く","ちかく","কাছাকাছি"],["遠く","とおく","দূরে"],["遅れる","おくれる","দেরি হওয়া"]
+      ]},
+      {title:"Food & drinks",items:[
+        ["ご飯","ごはん","ভাত / খাবার"],["朝ご飯","あさごはん","সকালের খাবার"],["昼ご飯","ひるごはん","দুপুরের খাবার"],["晩ご飯","ばんごはん","রাতের খাবার"],["パン","パン","পাউরুটি"],["肉","にく","মাংস"],["牛肉","ぎゅうにく","গরুর মাংস"],["豚肉","ぶたにく","শূকরের মাংস"],["鶏肉","とりにく","মুরগির মাংস"],["魚","さかな","মাছ"],["野菜","やさい","সবজি"],["果物","くだもの","ফল"],["卵","たまご","ডিম"],["牛乳","ぎゅうにゅう","গরুর দুধ"],["水","みず","পানি"],["お茶","おちゃ","চা (জাপানি)"],["紅茶","こうちゃ","কালো চা"],["コーヒー","コーヒー","কফি"],["ジュース","ジュース","জুস"],["ビール","ビール","বিয়ার"],["酒","さけ","মদ / সাকে"],["味噌汁","みそしる","মিসো স্যুপ"],["スープ","スープ","স্যুপ"],["寿司","すし","সুশি"],["ラーメン","ラーメン","রামেন"],["カレー","カレー","কারি"],["お菓子","おかし","মিষ্টি / নাশতা"],["塩","しお","লবণ"],["砂糖","さとう","চিনি"],["おいしい","おいしい","সুস্বাদু"]
+      ]},
+      {title:"Shopping & money",items:[
+        ["店","みせ","দোকান"],["店員","てんいん","দোকানের কর্মচারী"],["買い物","かいもの","কেনাকাটা"],["値段","ねだん","দাম"],["お金","おかね","টাকা"],["円","えん","ইয়েন"],["財布","さいふ","মানিব্যাগ"],["現金","げんきん","নগদ টাকা"],["カード","カード","কার্ড"],["レシート","レシート","রসিদ"],["商品","しょうひん","পণ্য"],["品物","しなもの","জিনিসপত্র / পণ্য"],["これ","これ","এটি"],["それ","それ","সেটি (শ্রোতার কাছে)"],["あれ","あれ","ওইটি (দুজনের থেকে দূরে)"],["どれ","どれ","কোনটি"],["この","この","এই (বিশেষ্যের আগে)"],["その","その","সেই (বিশেষ্যের আগে)"],["あの","あの","ওই (বিশেষ্যের আগে)"],["どの","どの","কোন (বিশেষ্যের আগে)"],["安い","やすい","সস্তা"],["高い","たかい","দামি / উঁচু"],["新しい","あたらしい","নতুন"],["古い","ふるい","পুরোনো"],["大きい","おおきい","বড়"],["小さい","ちいさい","ছোট"],["試着する","しちゃくする","পরে দেখা"],["ください","ください","দয়া করে দিন"],["袋","ふくろ","ব্যাগ / থলে"],["割引","わりびき","ছাড়"]
+      ]},
+      {title:"Home & household items",items:[
+        ["家","いえ","বাড়ি"],["うち","うち","নিজের বাড়ি / পরিবার"],["部屋","へや","ঘর"],["台所","だいどころ","রান্নাঘর"],["居間","いま","বসার ঘর"],["玄関","げんかん","প্রবেশদ্বার"],["お風呂","おふろ","গোসলখানা / স্নান"],["トイレ","トイレ","শৌচাগার"],["窓","まど","জানালা"],["ドア","ドア","দরজা"],["机","つくえ","লেখার টেবিল"],["椅子","いす","চেয়ার"],["テーブル","テーブル","টেবিল"],["ベッド","ベッド","বিছানা"],["布団","ふとん","ফুতোন বিছানা"],["テレビ","テレビ","টেলিভিশন"],["冷蔵庫","れいぞうこ","রেফ্রিজারেটর"],["時計","とけい","ঘড়ি"],["電話","でんわ","টেলিফোন"],["鍵","かぎ","চাবি"],["電気","でんき","বিদ্যুৎ / বাতি"],["本","ほん","বই"],["新聞","しんぶん","সংবাদপত্র"],["写真","しゃしん","ছবি"],["花","はな","ফুল"],["ごみ","ごみ","আবর্জনা"],["掃除","そうじ","পরিষ্কার করা"],["洗濯","せんたく","কাপড় ধোয়া"],["料理","りょうり","রান্না / খাবার"],["住む","すむ","বাস করা"]
+      ]},
+      {title:"School & workplace",items:[
+        ["学校","がっこう","বিদ্যালয়"],["大学","だいがく","বিশ্ববিদ্যালয়"],["教室","きょうしつ","শ্রেণিকক্ষ"],["会社","かいしゃ","কোম্পানি"],["事務所","じむしょ","অফিস"],["仕事","しごと","কাজ / পেশা"],["会議","かいぎ","সভা"],["会議室","かいぎしつ","সভাকক্ষ"],["同僚","どうりょう","সহকর্মী"],["上司","じょうし","ঊর্ধ্বতন কর্মকর্তা"],["社長","しゃちょう","কোম্পানির সভাপতি"],["社員","しゃいん","কোম্পানির কর্মী"],["アルバイト","アルバイト","খণ্ডকালীন কাজ"],["休み","やすみ","ছুটি / বিশ্রাম"],["昼休み","ひるやすみ","দুপুরের বিরতি"],["宿題","しゅくだい","বাড়ির কাজ"],["試験","しけん","পরীক্ষা"],["質問","しつもん","প্রশ্ন"],["答え","こたえ","উত্তর"],["教科書","きょうかしょ","পাঠ্যবই"],["辞書","じしょ","অভিধান"],["鉛筆","えんぴつ","পেন্সিল"],["ペン","ペン","কলম"],["ノート","ノート","খাতা"],["紙","かみ","কাগজ"],["書類","しょるい","নথিপত্র"],["パソコン","パソコン","কম্পিউটার"],["メール","メール","ইমেইল"],["働きます","はたらきます","কাজ করি / কাজ করেন"],["お疲れさまです","おつかれさまです","কষ্ট করেছেন / কাজের শুভেচ্ছা"]
+      ]},
+      {title:"Places around town",items:[
+        ["町","まち","শহর / নগর"],["村","むら","গ্রাম"],["建物","たてもの","ভবন"],["図書館","としょかん","গ্রন্থাগার"],["郵便局","ゆうびんきょく","ডাকঘর"],["銀行","ぎんこう","ব্যাংক"],["病院","びょういん","হাসপাতাল"],["薬局","やっきょく","ওষুধের দোকান"],["スーパー","スーパー","সুপারমার্কেট"],["コンビニ","コンビニ","সুবিধাজনক ছোট দোকান"],["デパート","デパート","বড় ডিপার্টমেন্ট স্টোর"],["レストラン","レストラン","রেস্তোরাঁ"],["喫茶店","きっさてん","ক্যাফে / চায়ের দোকান"],["食堂","しょくどう","খাবারঘর / ক্যান্টিন"],["公園","こうえん","পার্ক"],["映画館","えいがかん","সিনেমা হল"],["美術館","びじゅつかん","শিল্প জাদুঘর"],["博物館","はくぶつかん","জাদুঘর"],["市役所","しやくしょ","সিটি হল / পৌর কার্যালয়"],["警察","けいさつ","পুলিশ"],["交番","こうばん","পুলিশ বক্স"],["ホテル","ホテル","হোটেল"],["美容院","びよういん","চুল কাটার / সৌন্দর্যসেবা কেন্দ্র"],["市場","いちば","বাজার"],["入口","いりぐち","প্রবেশপথ"],["出口","でぐち","বেরোনোর পথ"],["階段","かいだん","সিঁড়ি"],["エレベーター","エレベーター","লিফট"],["上","うえ","উপরে"],["下","した","নিচে"]
+      ]},
+      {title:"Useful describing words",items:[
+        ["いい","いい","ভালো"],["悪い","わるい","খারাপ"],["忙しい","いそがしい","ব্যস্ত"],["暇","ひま","অবসর / ফাঁকা"],["楽しい","たのしい","মজার / আনন্দদায়ক"],["面白い","おもしろい","মজার / আকর্ষণীয়"],["つまらない","つまらない","বিরক্তিকর"],["難しい","むずかしい","কঠিন"],["易しい","やさしい","সহজ"],["やさしい","やさしい","দয়ালু / কোমল"],["簡単","かんたん","সহজ"],["きれい","きれい","সুন্দর / পরিষ্কার"],["静か","しずか","শান্ত / নিরিবিলি"],["にぎやか","にぎやか","জমজমাট / সরগরম"],["有名","ゆうめい","বিখ্যাত"],["親切","しんせつ","দয়ালু / সহায়ক"],["好き","すき","পছন্দের"],["嫌い","きらい","অপছন্দের"],["上手","じょうず","দক্ষ"],["下手","へた","অদক্ষ"],["元気","げんき","সুস্থ / প্রাণবন্ত"],["大切","たいせつ","গুরুত্বপূর্ণ / মূল্যবান"],["便利","べんり","সুবিধাজনক"],["不便","ふべん","অসুবিধাজনক"],["丈夫","じょうぶ","মজবুত / সুস্থ-সবল"],["甘い","あまい","মিষ্টি"],["辛い","からい","ঝাল"],["熱い","あつい","গরম (বস্তু)"],["冷たい","つめたい","ঠান্ডা (স্পর্শে)"],["若い","わかい","তরুণ"]
+      ]},
+      {title:"Weather & nature",items:[
+        ["天気","てんき","আবহাওয়া"],["晴れ","はれ","রৌদ্রোজ্জ্বল আবহাওয়া"],["晴れる","はれる","আকাশ পরিষ্কার হওয়া"],["曇り","くもり","মেঘলা আবহাওয়া"],["曇る","くもる","মেঘলা হওয়া"],["雨","あめ","বৃষ্টি"],["雪","ゆき","তুষার"],["風","かぜ","বাতাস"],["台風","たいふう","ঘূর্ণিঝড় / টাইফুন"],["空","そら","আকাশ"],["太陽","たいよう","সূর্য"],["月","つき","চাঁদ"],["星","ほし","তারা"],["山","やま","পাহাড়"],["川","かわ","নদী"],["海","うみ","সমুদ্র"],["池","いけ","পুকুর"],["木","き","গাছ"],["森","もり","বন"],["花","はな","ফুল"],["犬","いぬ","কুকুর"],["猫","ねこ","বিড়াল"],["鳥","とり","পাখি"],["春","はる","বসন্ত"],["夏","なつ","গ্রীষ্ম"],["秋","あき","শরৎ"],["冬","ふゆ","শীত"],["暑い","あつい","গরম (আবহাওয়া)"],["寒い","さむい","ঠান্ডা (আবহাওয়া)"],["暖かい","あたたかい","উষ্ণ"]
+      ]},
+      {title:"Body, health & hospital",items:[
+        ["体","からだ","শরীর"],["頭","あたま","মাথা"],["顔","かお","মুখমণ্ডল"],["目","め","চোখ"],["耳","みみ","কান"],["鼻","はな","নাক"],["口","くち","মুখ"],["歯","は","দাঁত"],["手","て","হাত"],["足","あし","পা"],["お腹","おなか","পেট"],["背中","せなか","পিঠ"],["病気","びょうき","অসুস্থতা"],["風邪","かぜ","সর্দি"],["熱","ねつ","জ্বর"],["頭痛","ずつう","মাথাব্যথা"],["痛い","いたい","ব্যথা করছে"],["病院","びょういん","হাসপাতাল"],["医者","いしゃ","ডাক্তার"],["看護師","かんごし","নার্স"],["患者","かんじゃ","রোগী"],["薬","くすり","ওষুধ"],["薬局","やっきょく","ফার্মেসি"],["診察","しんさつ","চিকিৎসকের পরীক্ষা"],["予約","よやく","অ্যাপয়েন্টমেন্ট / বুকিং"],["保険証","ほけんしょう","স্বাস্থ্যবিমা কার্ড"],["救急車","きゅうきゅうしゃ","অ্যাম্বুলেন্স"],["助けてください","たすけてください","দয়া করে সাহায্য করুন"],["具合が悪い","ぐあいがわるい","শরীর খারাপ লাগছে"],["お大事に","おだいじに","শিগগির সুস্থ হয়ে উঠুন"]
+      ]},
+      {title:"Clothes & colors",items:[
+        ["服","ふく","পোশাক"],["洋服","ようふく","পাশ্চাত্য পোশাক"],["着物","きもの","কিমোনো"],["シャツ","シャツ","শার্ট"],["Tシャツ","ティーシャツ","টি-শার্ট"],["ズボン","ズボン","প্যান্ট"],["スカート","スカート","স্কার্ট"],["コート","コート","কোট"],["上着","うわぎ","জ্যাকেট / ওপরের পোশাক"],["靴","くつ","জুতা"],["靴下","くつした","মোজা"],["帽子","ぼうし","টুপি"],["傘","かさ","ছাতা"],["眼鏡","めがね","চশমা"],["鞄","かばん","ব্যাগ"],["白","しろ","সাদা রং"],["黒","くろ","কালো রং"],["赤","あか","লাল রং"],["青","あお","নীল রং"],["黄色","きいろ","হলুদ রং"],["緑","みどり","সবুজ রং"],["茶色","ちゃいろ","বাদামি রং"],["灰色","はいいろ","ধূসর রং"],["色","いろ","রং"],["着る","きる","পরা (শরীরের ওপরের পোশাক)"],["はく","はく","পরা (প্যান্ট / জুতা)"],["脱ぐ","ぬぐ","খোলা (পোশাক)"],["似合う","にあう","মানানসই হওয়া"],["サイズ","サイズ","মাপ / সাইজ"],["大きすぎる","おおきすぎる","অতিরিক্ত বড়"]
+      ]},
+      {title:"Daily routine & chores",items:[
+        ["毎日","まいにち","প্রতিদিন"],["毎朝","まいあさ","প্রতিদিন সকালে"],["毎晩","まいばん","প্রতিদিন রাতে"],["起きる","おきる","ঘুম থেকে ওঠা"],["顔を洗う","かおをあらう","মুখ ধোয়া"],["歯を磨く","はをみがく","দাঁত মাজা"],["シャワー","シャワー","শাওয়ার"],["浴びる","あびる","গায়ে নেওয়া / স্নান করা"],["着替える","きがえる","পোশাক বদলানো"],["出かける","でかける","বাইরে যাওয়া"],["帰宅する","きたくする","বাড়ি ফেরা"],["食事","しょくじ","খাবার / আহার"],["弁当","べんとう","প্যাকেট লাঞ্চ"],["作る","つくる","তৈরি করা"],["片付ける","かたづける","গুছিয়ে রাখা"],["掃除する","そうじする","পরিষ্কার করা"],["洗う","あらう","ধোয়া"],["洗濯する","せんたくする","কাপড় কাচা"],["料理する","りょうりする","রান্না করা"],["買い物する","かいものする","কেনাকাটা করা"],["休憩する","きゅうけいする","বিরতি নেওয়া"],["帰る","かえる","বাড়ি ফেরা"],["テレビを見る","テレビをみる","টেলিভিশন দেখা"],["音楽を聞く","おんがくをきく","গান শোনা"],["本を読む","ほんをよむ","বই পড়া"],["寝る","ねる","ঘুমাতে যাওয়া"],["早く","はやく","তাড়াতাড়ি"],["遅く","おそく","দেরিতে"],["いつも","いつも","সবসময়"],["ときどき","ときどき","মাঝেমধ্যে"]
+      ]},
+      {title:"Hobbies & free time",items:[
+        ["趣味","しゅみ","শখ"],["音楽","おんがく","সঙ্গীত"],["歌","うた","গান"],["歌う","うたう","গান গাওয়া"],["映画","えいが","চলচ্চিত্র"],["写真を撮る","しゃしんをとる","ছবি তোলা"],["旅行","りょこう","ভ্রমণ"],["旅行する","りょこうする","ভ্রমণ করা"],["スポーツ","スポーツ","খেলাধুলা"],["サッカー","サッカー","ফুটবল"],["野球","やきゅう","বেসবল"],["テニス","テニス","টেনিস"],["泳ぐ","およぐ","সাঁতার কাটা"],["料理をする","りょうりをする","রান্না করা"],["絵","え","ছবি / আঁকা ছবি"],["描く","かく","আঁকা"],["ゲーム","ゲーム","খেলা / ভিডিও গেম"],["散歩","さんぽ","হাঁটাহাঁটি"],["散歩する","さんぽする","হাঁটতে বের হওয়া"],["山登り","やまのぼり","পাহাড়ে চড়া"],["釣り","つり","মাছ ধরা"],["踊る","おどる","নাচা"],["弾く","ひく","বাদ্যযন্ত্র বাজানো"],["ギター","ギター","গিটার"],["ピアノ","ピアノ","পিয়ানো"],["休みの日","やすみのひ","ছুটির দিন"],["一緒に","いっしょに","একসঙ্গে"],["好きな","すきな","পছন্দের"],["楽器","がっき","বাদ্যযন্ত্র"],["楽しむ","たのしむ","উপভোগ করা"]
+      ]},
+      {title:"Directions & travel",items:[
+        ["ここ","ここ","এখানে"],["そこ","そこ","সেখানে (শ্রোতার কাছে)"],["あそこ","あそこ","ওখানে"],["どこ","どこ","কোথায়"],["こちら","こちら","এই দিক / এখানে (বিনীত)"],["そちら","そちら","সেই দিক / সেখানে (বিনীত)"],["あちら","あちら","ওই দিক / ওখানে (বিনীত)"],["どちら","どちら","কোন দিক / কোথায় (বিনীত)"],["右側","みぎがわ","ডান দিক"],["左側","ひだりがわ","বাম দিক"],["前","まえ","সামনে"],["後ろ","うしろ","পেছনে"],["隣","となり","পাশে"],["向こう","むこう","ওপারে"],["角","かど","কোণ / মোড়"],["橋","はし","সেতু"],["地図","ちず","মানচিত্র"],["住所","じゅうしょ","ঠিকানা"],["道案内","みちあんない","পথের নির্দেশনা"],["旅行者","りょこうしゃ","ভ্রমণকারী"],["パスポート","パスポート","পাসপোর্ট"],["荷物","にもつ","মালপত্র / লাগেজ"],["ホテルに泊まる","ホテルにとまる","হোটেলে থাকা"],["出発","しゅっぱつ","যাত্রা শুরু"],["到着","とうちゃく","পৌঁছানো"],["どのくらい","どのくらい","কতটা / কতক্ষণ"],["何番","なんばん","কত নম্বর"],["何階","なんがい","কোন তলা"],["まもなく","まもなく","শিগগিরই"],["迷う","まよう","পথ হারানো / দ্বিধায় পড়া"]
+      ]},
+      {title:"Communication & helpful verbs",items:[
+        ["電話する","でんわする","ফোন করা"],["メールする","メールする","ইমেইল করা"],["話し合う","はなしあう","আলোচনা করা"],["教える","おしえる","শেখানো / জানানো"],["習う","ならう","শেখা (কারও কাছ থেকে)"],["覚える","おぼえる","মনে রাখা / মুখস্থ করা"],["忘れる","わすれる","ভুলে যাওয়া"],["知る","しる","জানা / জানতে পারা"],["わかる","わかる","বোঝা"],["答える","こたえる","উত্তর দেওয়া"],["聞こえる","きこえる","শোনা যায়"],["見せる","みせる","দেখানো"],["見える","みえる","দেখা যায়"],["貸す","かす","ধার দেওয়া"],["借りる","かりる","ধার নেওয়া"],["返す","かえす","ফেরত দেওয়া"],["送る","おくる","পাঠানো"],["もらう","もらう","পাওয়া / গ্রহণ করা"],["あげる","あげる","দেওয়া"],["くれる","くれる","আমাকে / আমাদের দেওয়া"],["呼ぶ","よぶ","ডাকা"],["手伝う","てつだう","সাহায্য করা"],["頼む","たのむ","অনুরোধ করা"],["知らせる","しらせる","জানানো"],["紹介する","しょうかいする","পরিচয় করিয়ে দেওয়া"],["説明する","せつめいする","ব্যাখ্যা করা"],["コピーする","コピーする","ফটোকপি করা"],["もう","もう","ইতিমধ্যে / আর"],["まだ","まだ","এখনো"],["ぜひ","ぜひ","অবশ্যই / নিশ্চয়ই"]
+      ]},
+      {title:"More useful action verbs",items:[
+        ["立つ","たつ","দাঁড়ানো"],["座る","すわる","বসা"],["持つ","もつ","ধরা / সঙ্গে রাখা"],["持って行く","もっていく","সঙ্গে নিয়ে যাওয়া"],["持って来る","もってくる","সঙ্গে নিয়ে আসা"],["置く","おく","রাখা"],["取る","とる","নেওয়া / তোলা"],["入れる","いれる","ভেতরে রাখা"],["出す","だす","বের করা / জমা দেওয়া"],["つける","つける","চালু করা / লাগানো"],["消す","けす","বন্ধ করা / মুছে ফেলা"],["始まる","はじまる","শুরু হওয়া"],["始める","はじめる","শুরু করা"],["終わる","おわる","শেষ হওয়া"],["終える","おえる","শেষ করা"],["曲がる","まがる","মোড় নেওয়া / বাঁকানো"],["渡る","わたる","পার হওয়া"],["止まる","とまる","থামা"],["止める","とめる","থামানো"],["急ぐ","いそぐ","তাড়াহুড়ো করা"],["なくす","なくす","হারিয়ে ফেলা"],["探す","さがす","খোঁজা"],["見つける","みつける","খুঁজে পাওয়া"],["開く","あく","খোলা থাকা"],["閉まる","しまる","বন্ধ থাকা"],["壊れる","こわれる","নষ্ট হয়ে যাওয়া"],["直す","なおす","সারানো / সংশোধন করা"],["洗濯物","せんたくもの","ধোয়ার কাপড়"],["生まれる","うまれる","জন্ম নেওয়া"],["結婚する","けっこんする","বিয়ে করা"]
+      ]},
+      {title:"More describing words",items:[
+        ["多い","おおい","অনেক"],["少ない","すくない","কম"],["長い","ながい","লম্বা / দীর্ঘ"],["短い","みじかい","ছোট / সংক্ষিপ্ত"],["重い","おもい","ভারী"],["軽い","かるい","হালকা"],["広い","ひろい","প্রশস্ত"],["狭い","せまい","সংকীর্ণ"],["速い","はやい","দ্রুত"],["遅い","おそい","ধীর / দেরি"],["明るい","あかるい","উজ্জ্বল"],["暗い","くらい","অন্ধকার"],["強い","つよい","শক্তিশালী"],["弱い","よわい","দুর্বল"],["近い","ちかい","কাছের"],["遠い","とおい","দূরের"],["多分","たぶん","সম্ভবত"],["本当に","ほんとうに","সত্যিই"],["とても","とても","খুব"],["少し","すこし","একটু"],["ちょっと","ちょっと","একটু / সামান্য"],["一番","いちばん","সবচেয়ে"],["同じ","おなじ","একই"],["別","べつ","আলাদা"],["きっと","きっと","নিশ্চয়ই"],["たくさん","たくさん","অনেক / প্রচুর"],["もっと","もっと","আরও"],["あまり","あまり","তেমন (সাধারণত নেতিবাচক বাক্যে)"],["全然","ぜんぜん","একেবারেই (সাধারণত নেতিবাচক বাক্যে)"],["一緒","いっしょ","একসঙ্গে"]
+      ]},
+      {title:"Work, services & appointments",items:[
+        ["受付","うけつけ","অভ্যর্থনা ডেস্ক"],["窓口","まどぐち","সেবা কাউন্টার"],["担当者","たんとうしゃ","দায়িত্বপ্রাপ্ত ব্যক্তি"],["お客さん","おきゃくさん","গ্রাহক / অতিথি"],["お客様","おきゃくさま","সম্মানিত গ্রাহক / অতিথি"],["店長","てんちょう","দোকান ব্যবস্থাপক"],["給料","きゅうりょう","বেতন"],["仕事中","しごとちゅう","কাজের সময়"],["名刺","めいし","ব্যবসায়িক কার্ড"],["予定","よてい","পরিকল্পনা / সময়সূচি"],["約束","やくそく","প্রতিশ্রুতি / দেখা করার কথা"],["予約する","よやくする","বুকিং করা"],["遅刻","ちこく","দেরিতে আসা"],["間に合う","まにあう","সময়মতো পৌঁছানো"],["出勤する","しゅっきんする","কাজে উপস্থিত হওয়া"],["退勤する","たいきんする","কাজ শেষ করে ফেরা"],["休憩室","きゅうけいしつ","বিশ্রামকক্ষ"],["入口はこちらです","いりぐちはこちらです","প্রবেশপথ এদিকে"],["少々お待ちください","しょうしょうおまちください","একটু অপেক্ষা করুন (বিনীত)"],["確認します","かくにんします","আমি যাচাই করছি"],["申し訳ありません","もうしわけありません","আমি আন্তরিকভাবে দুঃখিত"],["お先に失礼します","おさきにしつれいします","আমি আগে যাচ্ছি, মাফ করবেন"],["お世話になります","おせわになります","আপনার সহযোগিতার জন্য কৃতজ্ঞ"],["よろしくお願いします","よろしくおねがいします","আপনার সহযোগিতা কামনা করছি"],["営業時間","えいぎょうじかん","খোলার সময়"],["定休日","ていきゅうび","নিয়মিত বন্ধের দিন"],["領収書","りょうしゅうしょ","রসিদ"],["申込書","もうしこみしょ","আবেদনপত্র"],["名前を書いてください","なまえをかいてください","দয়া করে নাম লিখুন"],["こちらにどうぞ","こちらにどうぞ","দয়া করে এদিকে আসুন"]
+      ]},
+      {title:"Everyday expressions & connectors",items:[
+        ["いただきます","いただきます","খাওয়া শুরুর আগে কৃতজ্ঞতা প্রকাশ"],["ごちそうさまでした","ごちそうさまでした","খাবারের জন্য ধন্যবাদ"],["お帰りなさい","おかえりなさい","ফিরে আসার জন্য স্বাগতম"],["お待たせしました","おまたせしました","অপেক্ষা করানোর জন্য দুঃখিত"],["失礼します","しつれいします","মাফ করবেন / বিদায় নিচ্ছি"],["失礼しました","しつれいしました","অসৌজন্যের জন্য দুঃখিত"],["おめでとうございます","おめでとうございます","অভিনন্দন"],["お誕生日おめでとう","おたんじょうびおめでとう","শুভ জন্মদিন"],["いらっしゃいませ","いらっしゃいませ","স্বাগতম (দোকানে)"],["どうぞよろしく","どうぞよろしく","আপনার সহযোগিতা চাই"],["なるほど","なるほど","বুঝলাম / তাই তো"],["そうですね","そうですね","হ্যাঁ, ঠিকই"],["でも","でも","কিন্তু"],["そして","そして","এবং তারপর"],["それから","それから","তারপর"],["だから","だから","তাই / সে কারণে"],["それでは","それでは","তাহলে / সেক্ষেত্রে"],["また","また","আবার"],["もちろん","もちろん","অবশ্যই"],["たしかに","たしかに","নিশ্চয়ই / সত্যিই"],["残念","ざんねん","দুঃখজনক"],["よかった","よかった","ভালো হয়েছে / স্বস্তি পেলাম"],["楽しみ","たのしみ","আনন্দের অপেক্ষা"],["気にしないで","きにしないで","মনে করবেন না"],["問題ありません","もんだいありません","কোনো সমস্যা নেই"],["ちょっといいですか","ちょっといいですか","একটু সময় হবে?"],["何と言いましたか","なんといいましたか","আপনি কী বললেন?"],["これは何ですか","これはなんですか","এটি কী?"],["いくらですか","いくらですか","এটির দাম কত?"],["また来てください","またきてください","আবার আসবেন"]
+      ]},
+      {title:"Everyday essentials & common words",items:[
+        ["もの","もの","জিনিস / বস্তু"],["こと","こと","বিষয় / ঘটনা"],["ところ","ところ","জায়গা"],["名前","なまえ","নাম"],["問題","もんだい","সমস্যা / প্রশ্ন"],["用事","ようじ","কাজ / জরুরি বিষয়"],["理由","りゆう","কারণ"],["意味","いみ","অর্থ"],["場合","ばあい","ক্ষেত্র / পরিস্থিতি"],["みんな","みんな","সবাই"],["自分","じぶん","নিজে"],["他","ほか","অন্য"],["誰か","だれか","কেউ"],["何か","なにか","কিছু"],["どちらも","どちらも","দুটিই"],["いつも","いつも","সবসময়"],["一度","いちど","একবার"],["何度も","なんども","বারবার"],["最近","さいきん","সম্প্রতি"],["初めて","はじめて","প্রথমবার"],["例えば","たとえば","উদাহরণস্বরূপ"],["一人で","ひとりで","একা"],["急に","きゅうに","হঠাৎ"],["大丈夫","だいじょうぶ","ঠিক / নিরাপদ"],["必要","ひつよう","প্রয়োজনীয়"],["もちろんです","もちろんです","অবশ্যই"],["ちょうど","ちょうど","ঠিক / যথাযথ"],["まだです","まだです","এখনো হয়নি"],["もう一度お願いします","もういちどおねがいします","দয়া করে আরেকবার বলুন"],["気をつけてください","きをつけてください","দয়া করে সাবধানে থাকুন"]
+      ]}
+    ];
+
+    (() => {
+      "use strict";
+      const lessons=window.vocabulary;
+      const groupNames=["Lessons 1–5","Lessons 6–10","Lessons 11–15","Lessons 16–20","Lessons 21–25"];
+      const groupTabs=document.getElementById("group-tabs"), lessonList=document.getElementById("lesson-list");
+      const vocabList=document.getElementById("vocabulary-list"), searchInput=document.getElementById("search-input");
+      const speechMessage=document.getElementById("speech-message");
+      let activeGroup=0, activeLesson=0, searchTerm="", messageTimer;
+      const speakerAvailable="speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+      const speaker=speakerAvailable?window.speechSynthesis:null;
+
+      function renderGroups(){
+        groupTabs.innerHTML="";
+        groupNames.forEach((name,index)=>{
+          const button=document.createElement("button");
+          button.type="button";button.className=`group-tab${activeGroup===index?" active":""}`;
+          button.textContent=name;button.setAttribute("aria-pressed",String(activeGroup===index));
+          button.addEventListener("click",()=>{
+            activeGroup=index;activeLesson=index*5;searchInput.value="";searchTerm="";render();
+          });
+          groupTabs.append(button);
+        });
+      }
+      function renderLessons(){
+        const first=activeGroup*5, visible=lessons.slice(first,first+5);
+        document.getElementById("lesson-count").textContent=String(visible.length);
+        lessonList.innerHTML="";
+        visible.forEach((lesson,offset)=>{
+          const index=first+offset, button=document.createElement("button");
+          button.type="button";button.className=`lesson-button${activeLesson===index&&!searchTerm?" active":""}`;
+          button.setAttribute("aria-current",activeLesson===index&&!searchTerm?"page":"false");
+          const number=document.createElement("span");number.className="lesson-number";number.textContent=String(index+1).padStart(2,"0");
+          const title=document.createElement("span");title.textContent=lesson.title;
+          button.append(number,title);
+          button.addEventListener("click",()=>{activeLesson=index;searchInput.value="";searchTerm="";render()});
+          lessonList.append(button);
+        });
+      }
+      function makeAudioButton(word){
+        const wrapper=document.createElement("div");wrapper.className="audio-cell";
+        const button=document.createElement("button");button.type="button";button.className="audio-button";
+        button.disabled=!speakerAvailable;button.setAttribute("aria-label",`Play synthesized Japanese pronunciation for ${word}`);
+        button.title=speakerAvailable?"Play synthesized Japanese audio (ja-JP)":"Japanese speech synthesis is not available in this browser";
+        button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zm-2.5-9v2.06a7 7 0 0 1 0 13.88V21a9 9 0 0 0 0-18z"/></svg>';
+        button.addEventListener("click",()=>speak(word));
+        const label=document.createElement("span");label.className="audio-kind";label.textContent="SYNTH";
+        wrapper.append(button,label);return wrapper;
+      }
+      function addWordRow(item){
+        const [jp,reading,meaning]=item, row=document.createElement("article");
+        row.className="vocab-row";row.setAttribute("aria-label",`${jp}, ${reading}, ${meaning}`);
+        row.append(makeAudioButton(jp));
+        const word=document.createElement("div");word.className="word-jp";word.lang="ja";word.textContent=jp;
+        const kana=document.createElement("div");kana.className="word-kana";kana.lang="ja";kana.textContent=reading;
+        const bn=document.createElement("div");bn.className="word-bn";bn.lang="bn";bn.textContent=meaning;
+        row.append(word,kana,bn);vocabList.append(row);
+      }
+      function renderVocabulary(){
+        vocabList.innerHTML="";
+        const empty=document.getElementById("empty-state"), summary=document.getElementById("search-summary");
+        let rows;
+        if(searchTerm){
+          const query=searchTerm.toLocaleLowerCase();rows=[];
+          lessons.forEach((lesson,lessonIndex)=>lesson.items.forEach(item=>{
+            if(item.some(value=>value.toLocaleLowerCase().includes(query)))rows.push({item,lessonIndex});
+          }));
+          document.getElementById("lesson-kicker").textContent="SEARCH RESULTS · ALL LESSONS";
+          document.getElementById("lesson-title").textContent="Search results";
+          document.getElementById("lesson-subtitle").textContent=`Matches for “${searchTerm}”`;
+          summary.hidden=false;summary.textContent=`${rows.length} ${rows.length===1?"match":"matches"} across all 25 lessons`;
+          rows.forEach(({item,lessonIndex})=>{
+            const [jp,reading,bn]=item,row=document.createElement("article");
+            row.className="vocab-row";row.setAttribute("aria-label",`${jp}, ${reading}, ${bn}. Lesson ${lessonIndex+1}`);
+            row.append(makeAudioButton(jp));
+            const word=document.createElement("div");word.className="word-jp";word.lang="ja";word.textContent=jp;
+            const kana=document.createElement("div");kana.className="word-kana";kana.lang="ja";kana.textContent=reading;
+            const meaning=document.createElement("div");meaning.className="word-bn";meaning.lang="bn";meaning.textContent=bn;
+            const source=document.createElement("span");source.className="search-lesson";
+            source.textContent=`Lesson ${String(lessonIndex+1).padStart(2,"0")} · ${lessons[lessonIndex].title}`;
+            row.append(word,kana,meaning,source);vocabList.append(row);
+          });
+        }else{
+          rows=lessons[activeLesson].items;
+          document.getElementById("lesson-kicker").textContent=`LESSON ${String(activeLesson+1).padStart(2,"0")} · GROUP ${String(Math.floor(activeLesson/5)+1).padStart(2,"0")}`;
+          document.getElementById("lesson-title").textContent=lessons[activeLesson].title;
+          document.getElementById("lesson-subtitle").textContent="Practical words and expressions for everyday conversations.";
+          summary.hidden=true;rows.forEach(addWordRow);
+        }
+        document.getElementById("word-count").textContent=`${rows.length} ${rows.length===1?"item":"items"}`;
+        empty.hidden=rows.length!==0;document.querySelector(".vocab-header").hidden=Boolean(searchTerm);
+      }
+      function render(){renderGroups();renderLessons();renderVocabulary()}
+      function showSpeechMessage(message){
+        speechMessage.textContent=message;window.clearTimeout(messageTimer);
+        messageTimer=window.setTimeout(()=>speechMessage.textContent="",5000);
+      }
+      function speak(text){
+        if(!speakerAvailable){showSpeechMessage("Japanese text-to-speech is not supported in this browser.");return}
+        speaker.cancel();
+        const utterance=new SpeechSynthesisUtterance(text);
+        utterance.lang="ja-JP";utterance.rate=.78;utterance.pitch=1;
+        const voice=speaker.getVoices().find(v=>/^ja(-|_)/i.test(v.lang));
+        if(voice)utterance.voice=voice;
+        utterance.onerror=event=>{
+          showSpeechMessage(event.error==="not-allowed"
+            ?"Audio was blocked by the browser. Tap the pronunciation button again to allow playback."
+            :event.error==="synthesis-failed"
+              ?"No usable Japanese voice is installed. Add a Japanese (ja-JP) speech voice in your device settings and try again."
+              :"Japanese speech could not be played on this device.");
+        };
+        speaker.speak(utterance);
+      }
+      function setTheme(theme){
+        const dark=theme==="dark";document.body.classList.toggle("dark",dark);
+        document.getElementById("theme-icon").textContent=dark?"☀":"☾";
+        document.getElementById("theme-toggle").setAttribute("aria-label",`Switch to ${dark?"light":"dark"} mode`);
+        document.querySelector('meta[name="theme-color"]').content=dark?"#151722":"#f5f7fb";
+      }
+      searchInput.addEventListener("input",event=>{searchTerm=event.target.value.trim();renderLessons();renderVocabulary()});
+      document.getElementById("theme-toggle").addEventListener("click",()=>{
+        const next=document.body.classList.contains("dark")?"light":"dark";setTheme(next);
+        try{localStorage.setItem("kotoba-theme",next)}catch{}
+      });
+      document.addEventListener("keydown",event=>{
+        if(event.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){event.preventDefault();searchInput.focus()}
+        if(event.key==="Escape"&&searchInput.value){searchInput.value="";searchTerm="";render()}
+      });
+      let savedTheme=null;try{savedTheme=localStorage.getItem("kotoba-theme")}catch{}
+      const systemDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setTheme(savedTheme||(systemDark?"dark":"light"));render();
+    })();
+  </script>
 </body>
 </html>
+```
