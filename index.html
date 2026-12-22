@@ -1,0 +1,219 @@
+
+
+<!DOCTYPE html>
+
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Japanese Learning বাংলা</title>
+
+<style>
+
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#18243a}
+
+header{background:#1769aa;color:white;padding:24px 16px;text-align:center}
+
+main{max-width:650px;margin:auto;padding:16px}
+
+section{background:white;padding:18px;margin:15px 0;border-radius:14px;box-shadow:0 2px 8px #ddd}
+
+button,select{padding:12px;margin:5px 3px;border:0;border-radius:9px;font-size:16px}
+
+button{background:#1769aa;color:white}
+
+select{width:100%;background:#e8f0fa}
+
+.jp{font-size:22px;font-weight:bold}
+
+small{color:#526078}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>日本語を学ぼう 🇯🇵</h1>
+
+<p>বাংলায় সহজে জাপানি শিখুন</p>
+
+</header>
+
+<main>
+
+<section>
+
+<h2>আপনার লেভেল বেছে নিন</h2>
+
+<select id="level" onchange="showLevel()">
+
+<option value="N5">Beginner — N5</option>
+
+<option value="N4">Elementary — N4</option>
+
+<option value="N3">Intermediate — N3</option>
+
+<option value="N2">Upper Intermediate — N2</option>
+
+<option value="N1">Advanced — N1</option>
+
+</select>
+
+<h3 id="heading">N5 — Part 1</h3>
+
+<p id="notice"></p>
+
+</section>
+
+<div id="lesson">
+
+<section>
+
+<h2>📖 শব্দার্থ — ことば</h2>
+
+<div class="jp">おはようございます</div>
+
+<p>সুপ্রভাত</p>
+
+<button onclick="speak('おはようございます')">▶ শুনুন</button>
+
+<hr>
+
+<div class="jp">ありがとうございます</div>
+
+<p>ধন্যবাদ</p>
+
+<button onclick="speak('ありがとうございます')">▶ শুনুন</button>
+
+<hr>
+
+<div class="jp">仕事（しごと）</div>
+
+<p>কাজ / চাকরি</p>
+
+<button onclick="speak('しごと')">▶ শুনুন</button>
+
+</section>
+
+<section>
+
+<h2>🗣️ Kaiwa — 会話</h2>
+
+<p>👨 A: おはようございます。</p>
+
+<p>👩 B: おはようございます。</p>
+
+<p>👨 A: お元気ですか。</p>
+
+<p>👩 B: はい、元気です。</p>
+
+<button onclick="conversation()">▶ কথোপকথন শুনুন</button>
+
+<small>ভয়েস ফোনের উপলব্ধ জাপানি কণ্ঠের ওপর নির্ভর করে।</small>
+
+</section>
+
+<section>
+
+<h2>🎧 Choukai — 聴解</h2>
+
+<button onclick="speak('わたしはバングラデシュからきました')">▶ অডিও শুনুন</button>
+
+<p>প্রশ্ন: বক্তা কোন দেশ থেকে এসেছেন?</p>
+
+<button onclick="answer(false)">জাপান</button>
+
+<button onclick="answer(true)">বাংলাদেশ</button>
+
+<p id="result"></p>
+
+</section>
+
+</div>
+
+<section>
+
+<h2>🛠️ SSW Skill Test</h2>
+
+<p>নির্মাণ, কেয়ারগিভিং ও অন্যান্য সেক্টরের শব্দার্থ এবং অনুশীলন পরবর্তী সংস্করণে যুক্ত হবে।</p>
+
+</section>
+
+</main>
+
+<script>
+
+function speak(t){
+
+ speechSynthesis.cancel();
+
+ let u=new SpeechSynthesisUtterance(t);
+
+ u.lang="ja-JP";u.rate=.85;
+
+ speechSynthesis.speak(u);
+
+}
+
+function conversation(){
+
+ speechSynthesis.cancel();
+
+ let lines=[
+
+ "おはようございます",
+
+ "おはようございます",
+
+ "お元気ですか",
+
+ "はい、元気です"
+
+ ];
+
+ lines.forEach(t=>{
+
+ let u=new SpeechSynthesisUtterance(t);
+
+ u.lang="ja-JP";u.rate=.85;
+
+ speechSynthesis.speak(u);
+
+ });
+
+}
+
+function answer(ok){
+
+ document.getElementById("result").textContent=
+
+ ok?"✅ সঠিক উত্তর!":"❌ আবার চেষ্টা করুন।";
+
+}
+
+function showLevel(){
+
+ let v=document.getElementById("level").value;
+
+ document.getElementById("heading").textContent=v+" — Part 1";
+
+ document.getElementById("lesson").style.display=v==="N5"?"block":"none";
+
+ document.getElementById("notice").textContent=
+
+ v==="N5"?"":"এই লেভেলের পাঠ শিগগিরই যোগ করা হবে।";
+
+}
+
+</script>
+
+</body>
+
+</html>
