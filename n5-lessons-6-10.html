@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N5 Lessons 6-10</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#17283d;margin:0}
+header{background:#174b80;color:white;padding:24px;text-align:center}
+main{max-width:850px;margin:auto;padding:15px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+nav a{padding:10px;background:#dce9fb;border-radius:8px;text-decoration:none}
+section{background:white;padding:15px;border-radius:12px;margin:20px 0}
+h2{color:#174b80}
+table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid #ddd;padding:9px 4px;text-align:left}
+button{background:#1767ad;color:white;border:0;border-radius:6px;padding:7px;cursor:pointer}
+.native{background:#eaf6ee;padding:10px;margin:8px 0;border-radius:8px}
+input{padding:12px;width:90%;border:1px solid #bbb;border-radius:8px}
+</style>
+</head>
+<body>
+<header><h1>JLPT N5 শব্দার্থ</h1><p>লেসন ৬–১০ | বাংলা অর্থ ও নেটিভ জাপানি</p></header>
+<main>
+<nav><a href="#l6">৬</a><a href="#l7">৭</a><a href="#l8">৮</a><a href="#l9">৯</a><a href="#l10">১০</a></nav>
+<input id="search" placeholder="জাপানি বা বাংলা শব্দ খুঁজুন..." oninput="filterWords()">
+<div id="content"></div>
+</main>
+<script>
+const lessons=[
+{n:6,title:"কেনাকাটা ও দোকান",words:`店|みせ|দোকান
+スーパー|スーパー|সুপারমার্কেট
+コンビニ|コンビニ|কনভিনিয়েন্স স্টোর
+買います|かいます|কিনি
+売ります|うります|বিক্রি করি
+値段|ねだん|দাম
+いくら|いくら|কত দাম
+安い|やすい|সস্তা
+高い|たかい|দামি
+お金|おかね|টাকা
+現金|げんきん|নগদ
+カード|カード|কার্ড
+財布|さいふ|মানিব্যাগ
+袋|ふくろ|ব্যাগ
+レジ|レジ|ক্যাশ কাউন্টার
+領収書|りょうしゅうしょ|রসিদ
+商品|しょうひん|পণ্য
+これ|これ|এটি
+それ|それ|ওটি
+あれ|あれ|ওই দূরেরটি
+どれ|どれ|কোনটি
+ください|ください|দিন
+見せてください|みせてください|দেখান
+もう一つ|もうひとつ|আরেকটি
+割引|わりびき|ছাড়`,native:`これ、いくらですか。|これ、いくらですか。|এটার দাম কত?
+袋、いりますか。|ふくろ、いりますか。|ব্যাগ লাগবে?
+大丈夫です。|だいじょうぶです。|লাগবে না / ঠিক আছে (পরিস্থিতিভেদে)`},
+{n:7,title:"খাবার ও রেস্টুরেন্ট",words:`食べ物|たべもの|খাবার
+飲み物|のみもの|পানীয়
+ご飯|ごはん|ভাত / খাবার
+水|みず|পানি
+お茶|おちゃ|চা
+牛乳|ぎゅうにゅう|দুধ
+肉|にく|মাংস
+魚|さかな|মাছ
+野菜|やさい|সবজি
+果物|くだもの|ফল
+卵|たまご|ডিম
+パン|パン|রুটি / পাউরুটি
+朝ご飯|あさごはん|সকালের খাবার
+昼ご飯|ひるごはん|দুপুরের খাবার
+晩ご飯|ばんごはん|রাতের খাবার
+食べます|たべます|খাই
+飲みます|のみます|পান করি
+おいしい|おいしい|সুস্বাদু
+辛い|からい|ঝাল
+甘い|あまい|মিষ্টি
+注文|ちゅうもん|অর্ডার
+メニュー|メニュー|মেনু
+お箸|おはし|চপস্টিক
+スプーン|スプーン|চামচ
+お会計|おかいけい|বিল`,native:`これ、お願いします。|これ、おねがいします。|এটা দিন।
+お水、もらえますか。|おみず、もらえますか。|একটু পানি পাব?
+お会計、お願いします。|おかいけい、おねがいします。|বিলটা দিন।`},
+{n:8,title:"ট্রেন, বাস ও রাস্তা",words:`駅|えき|স্টেশন
+電車|でんしゃ|ট্রেন
+バス|バス|বাস
+タクシー|タクシー|ট্যাক্সি
+切符|きっぷ|টিকিট
+改札|かいさつ|টিকিট গেট
+ホーム|ホーム|প্ল্যাটফর্ম
+乗ります|のります|উঠি / চড়ি
+降ります|おります|নামি
+乗り換え|のりかえ|যানবাহন বদল
+出発|しゅっぱつ|রওনা
+到着|とうちゃく|পৌঁছানো
+右|みぎ|ডান
+左|ひだり|বাম
+まっすぐ|まっすぐ|সোজা
+近い|ちかい|কাছে
+遠い|とおい|দূরে
+道|みち|রাস্তা
+交差点|こうさてん|মোড়
+信号|しんごう|ট্রাফিক সিগন্যাল
+入口|いりぐち|প্রবেশপথ
+出口|でぐち|বের হওয়ার পথ
+次|つぎ|পরবর্তী
+何番|なんばん|কত নম্বর
+遅れます|おくれます|দেরি হয়`,native:`この電車、東京に行きますか。|このでんしゃ、とうきょうにいきますか。|এই ট্রেন টোকিও যায়?
+次で降ります。|つぎでおります。|পরের স্টপে নামব।
+ここ、空いてますか。|ここ、あいてますか。|এখানে বসার জায়গা খালি আছে?`},
+{n:9,title:"হাসপাতাল ও শরীর",words:`病院|びょういん|হাসপাতাল
+クリニック|クリニック|ক্লিনিক
+医者|いしゃ|ডাক্তার
+看護師|かんごし|নার্স
+薬|くすり|ওষুধ
+薬局|やっきょく|ফার্মেসি
+予約|よやく|অ্যাপয়েন্টমেন্ট
+保険証|ほけんしょう|স্বাস্থ্যবিমা কার্ড
+体|からだ|শরীর
+頭|あたま|মাথা
+お腹|おなか|পেট
+喉|のど|গলা
+手|て|হাত
+足|あし|পা
+目|め|চোখ
+耳|みみ|কান
+熱|ねつ|জ্বর
+咳|せき|কাশি
+痛い|いたい|ব্যথা
+気分|きぶん|শারীরিক/মানসিক অবস্থা
+病気|びょうき|অসুখ
+診察|しんさつ|ডাক্তারি পরীক্ষা
+検査|けんさ|পরীক্ষা
+休みます|やすみます|বিশ্রাম নিই / ছুটি নিই
+大丈夫|だいじょうぶ|ঠিক আছে`,native:`頭が痛いです。|あたまがいたいです。|মাথা ব্যথা করছে।
+熱っぽいです。|ねつっぽいです。|জ্বর জ্বর লাগছে।
+予約してないんですが。|よやくしてないんですが。|অ্যাপয়েন্টমেন্ট নেই, তবে…`},
+{n:10,title:"ব্যাংক, ডাকঘর ও প্রয়োজনীয় সেবা",words:`銀行|ぎんこう|ব্যাংক
+郵便局|ゆうびんきょく|ডাকঘর
+口座|こうざ|ব্যাংক অ্যাকাউন্ট
+通帳|つうちょう|পাসবই
+キャッシュカード|キャッシュカード|এটিএম কার্ড
+暗証番号|あんしょうばんごう|পিন নম্বর
+ATM|エーティーエム|এটিএম
+お金を下ろします|おかねをおろします|টাকা তুলি
+入金|にゅうきん|টাকা জমা
+振込|ふりこみ|ব্যাংক ট্রান্সফার
+送金|そうきん|টাকা পাঠানো
+手数料|てすうりょう|সার্ভিস চার্জ
+残高|ざんだか|ব্যালেন্স
+確認|かくにん|যাচাই
+住所|じゅうしょ|ঠিকানা
+名前|なまえ|নাম
+電話番号|でんわばんごう|ফোন নম্বর
+書類|しょるい|কাগজপত্র
+記入|きにゅう|ফর্ম পূরণ
+印鑑|いんかん|সিলমোহর
+荷物|にもつ|পার্সেল
+切手|きって|ডাকটিকিট
+封筒|ふうとう|খাম
+送ります|おくります|পাঠাই
+受け取ります|うけとります|গ্রহণ করি`,native:`お金を下ろしたいです。|おかねをおろしたいです。|টাকা তুলতে চাই।
+手数料、いくらですか。|てすうりょう、いくらですか。|চার্জ কত?
+これ、送りたいんですが。|これ、おくりたいんですが。|এটা পাঠাতে চাই।`}
+];
+function speak(t){
+if(!('speechSynthesis' in window)){alert('এই ব্রাউজারে অডিও নেই');return}
+speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(t);
+u.lang='ja-JP';u.rate=.82;
+let v=speechSynthesis.getVoices().find(x=>x.lang==='ja-JP');
+if(v)u.voice=v;
+speechSynthesis.speak(u);
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+let html='';
+lessons.forEach(l=>{
+html+='<section id="l'+l.n+'"><h2>লেসন '+l.n+': '+l.title+'</h2><table><tr><th>জাপানি</th><th>হিরাগানা</th><th>বাংলা</th><th>শুনুন</th></tr>';
+l.words.split('\n').forEach(line=>{
+let a=line.split('|');
+html+='<tr class="word"><td>'+esc(a[0])+'</td><td>'+esc(a[1])+'</td><td>'+esc(a[2])+'</td><td><button onclick="speak(this.dataset.say)" data-say="'+esc(a[0])+'">▶</button></td></tr>';
+});
+html+='</table><h3>নেটিভ কথ্য জাপানি</h3>';
+l.native.split('\n').forEach(line=>{
+let a=line.split('|');
+html+='<div class="native"><b>'+esc(a[0])+'</b> <button onclick="speak(this.dataset.say)" data-say="'+esc(a[0])+'">▶</button><p>'+esc(a[1])+'</p><p>'+esc(a[2])+'</p></div>';
+});
+html+='</section>';
+});
+document.getElementById('content').innerHTML=html;
+}
+function filterWords(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.word').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none');
+}
+render();
+</script>
+</body>
+</html>
