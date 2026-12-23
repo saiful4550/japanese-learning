@@ -2486,7 +2486,408 @@ document.getElementById("globalSearch").addEventListener("input",event=>{
   searchAll(event.target.value);
 });
 
-/* PASTE THE FOLLOWING FINAL BLOCK HERE */
+(async function () {
+  const base = "https://www.gstatic.com/firebasejs/11.10.0/";
+
+  const { initializeApp } = await import(base + "firebase-app.js");
+
+  const {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged,
+    sendPasswordResetEmail
+  } = await import(base + "firebase-auth.js");
+
+  const {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+  } = await import(base + "firebase-firestore.js");
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDxOL1PoFkdlmihU6Fs6XMtckSSFfH8JXg",
+    authDomain: "nihongo-bridge-255f9.firebaseapp.com",
+    projectId: "nihongo-bridge-255f9",
+    storageBucket: "nihongo-bridge-255f9.firebasestorage.app",
+    messagingSenderId: "198405077122",
+    appId: "1:198405077122:web:755d2b42ff6f54970d1c9b",
+    measurementId: "G-DRLVX8RJE5"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+    #nbLogin {
+      background: #e85d75;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #nbAccount {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 24px;
+      width: min(380px, 90vw);
+      box-shadow: var(--shadow);
+    }
+
+    #nbAccount::backdrop {
+      background: rgba(0,0,0,.55);
+    }
+
+    #nbAccount input,
+    #nbAccount button {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    #nbAccount input {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    #nbAccount button {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .nbPrimary {
+      background: #e85d75;
+      color: white;
+    }
+
+    #nbMessage {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  const loginButton = document.createElement("button");
+
+  loginButton.id = "nbLogin";
+  loginButton.textContent = "Login";
+  loginButton.type = "button";
+
+  document.querySelector(".topbar").appendChild(loginButton);
+
+  const account = document.createElement("dialog");
+
+  account.id = "nbAccount";
+
+  account.innerHTML = `
+    <h2>Nihongo Bridge</h2>
+
+    <p id="nbUser">আপনার অ্যাকাউন্ট</p>
+
+    <div id="nbGuest">
+      <input id="nbEmail"
+        type="email"
+        placeholder="Email address"
+        autocomplete="email">
+
+      <input id="nbPassword"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password">
+
+      <button id="nbSignIn" class="nbPrimary">
+        Login
+      </button>
+
+      <button id="nbRegister">
+        Create Account
+      </button>
+
+      <button id="nbGoogle">
+        Continue with Google
+      </button>
+
+      <button id="nbReset">
+        Forgot Password?
+      </button>
+    </div>
+
+    <button id="nbLogout" hidden>
+      Logout
+    </button>
+
+    <p id="nbMessage" role="status"></p>
+
+    <button id="nbClose">
+      Close
+    </button>
+  `;
+
+  document.body.appendChild(account);
+
+  const $ = id => document.getElementById(id);
+
+  let ready = false;
+  let saveTimer;
+
+  function message(text) {
+    $("nbMessage").textContent = text;
+  }
+
+  function email() {
+    return $("nbEmail").value.trim();
+  }
+
+  function password() {
+    return $("nbPassword").value;
+  }
+
+  async function action(fn) {
+    try {
+      message("অপেক্ষা করুন...");
+      await fn();
+      message("সম্পন্ন হয়েছে।");
+    } catch (error) {
+      message(error.message);
+    }
+  }
+
+  loginButton.onclick = () => account.showModal();
+
+  $("nbClose").onclick = () => account.close();
+
+  $("nbSignIn").onclick = () => action(async () => {
+    await signInWithEmailAndPassword(
+      auth, email(), password()
+    );
+    $("nbPassword").value = "";
+  });
+
+  $("nbRegister").onclick = () => action(async () => {
+    if (password().length < 6) {
+      throw new Error("কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।");
+    }
+
+    await createUserWithEmailAndPassword(
+      auth, email(), password()
+    );
+
+    $("nbPassword").value = "";
+  });
+
+  $("nbGoogle").onclick = () => action(async () => {
+    await signInWithPopup(
+      auth, new GoogleAuthProvider()
+    );
+  });
+
+  $("nbReset").onclick = () => action(async () => {
+    await sendPasswordResetEmail(auth, email());
+  });
+
+  function progressData() {
+    const progress = {};
+
+    for (const level of ["N5", "N4", "N3"]) {
+      for (let i = 0; i < 25; i++) {
+        const key = `lessonProgress:${level}:${i}`;
+        const value = Number(localStorage.getItem(key) || 0);
+
+        progress[`${level}_${i}`] =
+          Math.max(0, Math.min(100, value || 0));
+      }
+    }
+
+    return progress;
+  }
+
+  async function saveOnline() {
+    const user = auth.currentUser;
+
+    if (!user || !ready) return;
+
+    const progress = progressData();
+
+    await setDoc(doc(db, "users", user.uid), {
+      email: user.email,
+      level: state.level,
+      lessonIndex: state.lessonIndex,
+      progress: progress,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+  }
+
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+
+    if (!auth.currentUser || !ready) return;
+
+    saveTimer = setTimeout(() => {
+      saveOnline().catch(error => {
+        showToast("Online save failed: " + error.code);
+      });
+    }, 500);
+  }
+
+  const originalSaveState = saveState;
+
+  saveState = function () {
+    originalSaveState();
+    scheduleSave();
+  };
+
+  const originalMarkProgress = markLessonProgress;
+
+  markLessonProgress = function (percent) {
+    originalMarkProgress(percent);
+    scheduleSave();
+  };
+
+  function clearProgress() {
+    for (const level of ["N5", "N4", "N3"]) {
+      for (let i = 0; i < 25; i++) {
+        localStorage.removeItem(
+          `lessonProgress:${level}:${i}`
+        );
+      }
+    }
+  }
+
+  let previousUser = localStorage.getItem("nbLastUser");
+
+  onAuthStateChanged(auth, async user => {
+    ready = false;
+    clearTimeout(saveTimer);
+
+    $("nbGuest").hidden = !!user;
+    $("nbLogout").hidden = !user;
+
+    loginButton.textContent = user ? "My Account" : "Login";
+
+    $("nbUser").textContent = user
+      ? user.email
+      : "Login অথবা Register করুন";
+
+    if (!user) {
+      if (previousUser) {
+        clearProgress();
+        state.level = "N5";
+        state.lessonIndex = 0;
+        state.section = "vocab";
+        originalSaveState();
+        renderAll();
+      }
+
+      return;
+    }
+
+    if (previousUser && previousUser !== user.uid) {
+      clearProgress();
+      state.level = "N5";
+      state.lessonIndex = 0;
+      state.section = "vocab";
+    }
+
+    try {
+      const reference = doc(db, "users", user.uid);
+      const snapshot = await getDoc(reference);
+
+      if (auth.currentUser?.uid !== user.uid) return;
+
+      if (snapshot.exists()) {
+        const data = snapshot.data();
+
+        for (const level of ["N5", "N4", "N3"]) {
+          for (let i = 0; i < 25; i++) {
+            const key = `lessonProgress:${level}:${i}`;
+
+            const online = Number(
+              data.progress?.[`${level}_${i}`] || 0
+            );
+
+            const offline = Number(
+              localStorage.getItem(key) || 0
+            );
+
+            localStorage.setItem(
+              key,
+              String(Math.max(online, offline))
+            );
+          }
+        }
+
+        if (["N5", "N4", "N3"].includes(data.level)) {
+          state.level = data.level;
+        }
+
+        if (Number.isInteger(data.lessonIndex)) {
+          state.lessonIndex = Math.max(
+            0, Math.min(24, data.lessonIndex)
+          );
+        }
+
+        state.section = "vocab";
+      }
+
+      previousUser = user.uid;
+
+      localStorage.setItem("nbLastUser", user.uid);
+
+      originalSaveState();
+
+      ready = true;
+
+      renderAll();
+
+      await saveOnline();
+
+      account.close();
+
+      showToast("Login successful");
+
+    } catch (error) {
+      message("Progress sync failed: " + error.message);
+      showToast("Firebase progress sync failed");
+    }
+  });
+
+  $("nbLogout").onclick = () => action(async () => {
+    if (ready) await saveOnline();
+
+    ready = false;
+    clearTimeout(saveTimer);
+
+    await signOut(auth);
+
+    clearProgress();
+
+    state.level = "N5";
+    state.lessonIndex = 0;
+    state.section = "vocab";
+
+    originalSaveState();
+    renderAll();
+    account.close();
+  });
+
+})().catch(error => {
+  console.error("Firebase setup error:", error);
+});
 
 loadState();
 renderAll();
